@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Market Segments &amp; Targets · Caracol AM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090b;
+  --bg2:#101216;
+  --panel:#15171c;
+  --ink:#f3f4f4;
+  --ink-dim:#9aa0a8;
+  --ink-faint:#5b6168;
+  --cyan:#22ece0;
+  --orange:#ff5e00;
+  --line:rgba(255,255,255,.10);
+  --line-strong:rgba(255,255,255,.22);
+  --disp: 'Space Grotesk', sans-serif;
+  --body: 'IBM Plex Sans', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  overflow:hidden;
+}
+::selection{background:var(--cyan);color:#000;}
+
+#chrome{position:fixed;inset:0;pointer-events:none;z-index:40;}
+#progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--cyan);width:0%;transition:width .5s cubic-bezier(.4,0,.2,1);z-index:50;box-shadow:0 0 12px var(--cyan);}
+#counter{position:fixed;top:22px;right:28px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink-dim);z-index:45;display:flex;gap:4px;align-items:baseline;}
+#counter b{color:var(--ink);font-weight:600;}
+#brand-tag{position:fixed;top:22px;left:28px;font-family:var(--disp);font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--ink);z-index:45;}
+#brand-tag span{color:var(--cyan);}
+#hint{position:fixed;bottom:22px;left:28px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink-faint);z-index:45;text-transform:uppercase;}
+#navarrows{position:fixed;bottom:20px;right:24px;z-index:45;display:flex;gap:8px;pointer-events:auto;}
+.navbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(255,255,255,.03);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s ease;font-size:14px;}
+.navbtn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(34,236,224,.08);}
+
+#scroller{height:100vh;width:100vw;overflow-y:scroll;scroll-snap-type:y mandatory;scroll-behavior:smooth;}
+.slide{height:100vh;width:100vw;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;justify-content:center;padding:80px 8vw 70px;overflow:hidden;border-bottom:1px solid var(--line);}
+.slide.alt{background:var(--bg2);}
+.slide-inner{max-width:1180px;width:100%;margin:0 auto;position:relative;z-index:2;}
+
+.grain{position:absolute;inset:0;opacity:.035;pointer-events:none;background-image:radial-gradient(circle at 2px 2px,#fff 1px,transparent 0);background-size:26px 26px;}
+.glow{position:absolute;border-radius:50%;filter:blur(110px);opacity:.22;pointer-events:none;z-index:0;}
+
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.kicker::before{content:'';width:22px;height:1px;background:var(--cyan);display:inline-block;}
+.kicker.muted{color:var(--ink-dim);}
+.kicker.muted::before{background:var(--ink-faint);}
+
+h1.headline{font-family:var(--disp);font-weight:700;font-size:clamp(34px,5.4vw,72px);line-height:1.04;letter-spacing:-.01em;max-width:980px;}
+h1.headline em{font-style:normal;font-weight:400;color:var(--ink-dim);}
+h1.headline .accent{color:var(--cyan);}
+h1.headline .accent2{color:var(--orange);}
+
+.lede{font-size:clamp(15px,1.5vw,19px);color:var(--ink-dim);max-width:680px;margin-top:22px;line-height:1.55;}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:16px;max-width:1100px;}
+.stat-card{background:var(--bg);padding:12px 14px;}
+.slide.alt .stat-card{background:var(--bg2);}
+.stat-num{font-family:var(--disp);font-weight:700;font-size:clamp(16px,1.9vw,28px);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stat-num.cyan{color:var(--cyan);}
+.stat-num.orange{color:var(--orange);}
+.stat-label{font-size:11px;color:var(--ink-dim);margin-top:5px;line-height:1.35;}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:30px;align-items:start;}
+@media(max-width:900px){.cols{grid-template-columns:1fr;gap:30px;}}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+.tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;border:1px solid var(--line-strong);padding:7px 14px;border-radius:20px;color:var(--ink-dim);}
+.tag.on{border-color:var(--cyan);color:var(--cyan);}
+
+.bullets{margin-top:20px;display:flex;flex-direction:column;gap:13px;max-width:640px;}
+.bullets li{list-style:none;padding-left:20px;position:relative;font-size:14.5px;color:var(--ink-dim);line-height:1.5;}
+.bullets li::before{content:'';position:absolute;left:0;top:7px;width:8px;height:1.5px;background:var(--cyan);}
+.bullets li b{color:var(--ink);font-weight:600;}
+
+.insight{margin-top:30px;padding:20px 24px;border-left:2px solid var(--orange);background:rgba(255,94,0,.06);max-width:760px;font-size:14px;color:var(--ink-dim);line-height:1.6;}
+.insight b{color:var(--ink);}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:18px;max-width:1140px;}
+.card{border:1px solid var(--line);padding:12px 14px 14px;background:rgba(255,255,255,.015);position:relative;}
+.card .num{font-family:var(--mono);font-size:9.5px;color:var(--ink-faint);}
+.card h4{font-family:var(--disp);font-weight:600;font-size:13px;margin-top:5px;margin-bottom:6px;color:var(--ink);}
+.card p{font-size:11px;color:var(--ink-dim);line-height:1.45;}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;}
+.dot.green{background:#3fe07a;}
+.dot.yellow{background:#ffcf3f;}
+.dot.red{background:#ff5c5c;}
+.maturity-label{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);display:flex;align-items:center;}
+.mat-needs{margin-top:7px;border-top:1px solid var(--line);padding-top:6px;display:flex;flex-direction:column;gap:3px;}
+.mat-needs-label{font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);margin-bottom:2px;}
+.mat-need{font-size:10px;color:var(--ink-dim);line-height:1.35;padding-left:10px;position:relative;}
+.mat-need::before{content:'→';position:absolute;left:0;color:var(--cyan);font-size:9px;}
+
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px;max-width:1140px;}
+/* swot2 - compact 2x2 matrix */
+.swot2{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;margin-top:22px;max-width:1140px;height:clamp(360px,52vh,520px);}
+.swot2-cell{padding:14px 18px;display:flex;flex-direction:column;gap:8px;overflow:hidden;}
+.swot2-cell.s{background:rgba(34,236,224,.07);border:1px solid rgba(34,236,224,.2);}
+.swot2-cell.o{background:rgba(63,224,122,.07);border:1px solid rgba(63,224,122,.2);}
+.swot2-cell.w{background:rgba(255,92,92,.07);border:1px solid rgba(255,92,92,.2);}
+.swot2-cell.t{background:rgba(255,94,0,.07);border:1px solid rgba(255,94,0,.2);}
+.swot2-head{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;}
+.swot2-cell.s .swot2-head{color:var(--cyan);}
+.swot2-cell.o .swot2-head{color:#3fe07a;}
+.swot2-cell.w .swot2-head{color:#ff5c5c;}
+.swot2-cell.t .swot2-head{color:var(--orange);}
+.swot2-icon{width:20px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.swot2-cell.s .swot2-icon{background:rgba(34,236,224,.2);color:var(--cyan);}
+.swot2-cell.o .swot2-icon{background:rgba(63,224,122,.2);color:#3fe07a;}
+.swot2-cell.w .swot2-icon{background:rgba(255,92,92,.2);color:#ff5c5c;}
+.swot2-cell.t .swot2-icon{background:rgba(255,94,0,.2);color:var(--orange);}
+.swot2-list{list-style:none;display:flex;flex-direction:column;gap:4px;overflow:hidden;}
+.swot2-list li{font-size:11px;color:var(--ink-dim);line-height:1.35;padding-left:10px;position:relative;}
+.swot2-list li::before{content:'–';position:absolute;left:0;color:var(--ink-faint);}
+.swot-cell{background:var(--bg);padding:22px 24px;min-height:150px;}
+.slide.alt .swot-cell{background:var(--bg2);}
+.swot-cell h5{font-family:var(--disp);font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;}
+.swot-cell.s h5{color:var(--cyan);} .swot-cell.o h5{color:#3fe07a;}
+.swot-cell.t h5{color:var(--orange);} .swot-cell.w h5{color:#ff5c5c;}
+.swot-cell p{font-size:12.5px;color:var(--ink-dim);line-height:1.6;}
+
+.comp-cards{display:flex;flex-direction:column;gap:7px;max-width:1140px;}
+.comp-card{border:1px solid var(--line);background:rgba(255,255,255,.015);padding:10px 14px;}
+.comp-card-name{font-family:var(--disp);font-weight:700;font-size:13px;color:var(--ink);margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+.comp-card-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.comp-col-label{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+.comp-col-label.str{color:#3fe07a;}
+.comp-col-label.weak{color:#ff5c5c;}
+.comp-item{font-size:10px;color:var(--ink-dim);line-height:1.3;padding-left:9px;position:relative;margin-bottom:2px;}
+.comp-item::before{position:absolute;left:0;font-size:8px;}
+.str-item::before{content:'↑';color:#3fe07a;}
+.weak-item::before{content:'↓';color:#ff5c5c;}
+
+.strat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;max-width:1140px;}
+@media(max-width:860px){.strat-grid{grid-template-columns:repeat(2,1fr);}}
+.strat-card{border:1px solid var(--line);padding:10px 12px 12px;position:relative;background:rgba(255,255,255,.015);transition:border-color .2s;}
+.strat-card:hover{border-color:var(--cyan);}
+.strat-num{font-family:var(--disp);font-weight:700;font-size:22px;color:rgba(34,236,224,.15);line-height:1;margin-bottom:5px;}
+.strat-title{font-family:var(--disp);font-weight:700;font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:.04em;line-height:1.2;margin-bottom:4px;}
+.strat-body{font-size:10.5px;color:var(--ink-dim);line-height:1.45;}
+
+/* subseg bars */
+.ssb-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px;max-width:1100px;align-items:start;}
+@media(max-width:780px){.ssb-wrap{grid-template-columns:1fr;gap:16px;}}
+.ssb-chart{display:flex;flex-direction:column;gap:6px;}
+.ssb-row{}
+.ssb-head{display:flex;justify-content:space-between;margin-bottom:3px;}
+.ssb-name{font-size:10px;color:var(--ink-dim);}
+.ssb-vals{display:flex;gap:10px;font-family:var(--mono);font-size:9.5px;}
+.ssb-c{color:var(--cyan);}
+.ssb-r{color:var(--orange);}
+.ssb-tracks{display:flex;flex-direction:column;gap:3px;}
+.ssb-track{height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.ssb-fill{height:100%;border-radius:3px;}
+.ssb-legend{display:flex;gap:20px;margin-bottom:10px;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint);}
+.ssb-leg{display:flex;align-items:center;gap:6px;}
+.ssb-dot{width:20px;height:4px;border-radius:2px;}
+.ssb-comment{font-size:11px;color:var(--ink-dim);line-height:1.55;}
+
+.geo-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:20px;max-width:1100px;align-items:start;}
+@media(max-width:780px){.geo-wrap{grid-template-columns:1fr;gap:28px;}}
+.geo-bars{display:flex;flex-direction:column;gap:10px;}
+.geo-row{}
+.geo-row-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;}
+.geo-row-name{font-family:var(--disp);font-weight:600;font-size:12.5px;color:var(--ink);}
+.geo-row-pct{font-family:var(--mono);font-weight:700;font-size:15px;}
+.geo-track{height:6px;background:rgba(255,255,255,.07);border-radius:4px;overflow:hidden;}
+.geo-fill{height:100%;border-radius:4px;}
+.geo-note{font-size:10.5px;color:var(--ink-faint);margin-top:4px;line-height:1.35;}
+.geo-comment{font-size:12.5px;color:var(--ink-dim);line-height:1.6;}
+.sc-bg-num{position:absolute;right:-2vw;top:50%;transform:translateY(-50%);font-family:var(--disp);font-weight:700;font-size:clamp(180px,28vw,340px);color:rgba(255,255,255,.03);line-height:1;pointer-events:none;user-select:none;z-index:0;}
+.sc-top{position:relative;z-index:2;}
+.sc-seg-label{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);}
+.sc-lede{font-size:14px;color:var(--ink-dim);margin-top:14px;line-height:1.6;max-width:680px;}
+.sc-subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:36px;max-width:1100px;position:relative;z-index:2;}
+.sc-sub-card{border:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.02);transition:border-color .2s;}
+.sc-sub-card:hover{border-color:var(--cyan);}
+.sc-sub-i{font-family:var(--mono);font-size:11px;color:var(--cyan);flex-shrink:0;}
+.sc-sub-name{font-family:var(--disp);font-size:13.5px;font-weight:600;color:var(--ink);}
+.subseg-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;}
+.subseg-pill{border:1px solid var(--line-strong);padding:12px 20px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim);}
+
+.link-list{margin-top:24px;display:flex;flex-direction:column;gap:0;max-width:780px;}
+/* case study cards */
+.cs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-width:1100px;}
+@media(max-width:700px){.cs-grid{grid-template-columns:1fr;}}
+.cs-card{display:grid;grid-template-columns:28px 1fr 18px;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);background:rgba(255,255,255,.015);text-decoration:none;transition:border-color .2s,background .2s;}
+.cs-card:hover{border-color:var(--cyan);background:rgba(34,236,224,.05);}
+.cs-num{font-family:var(--mono);font-size:9px;color:var(--ink-faint);}
+.cs-title{font-size:11px;color:var(--ink-dim);line-height:1.3;}
+.cs-card:hover .cs-title{color:var(--ink);}
+.cs-arrow{font-size:12px;color:var(--ink-faint);transition:color .2s;text-align:right;}
+.cs-card:hover .cs-arrow{color:var(--cyan);}
+.link-list .li{padding:13px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-dim);display:flex;gap:14px;}
+.link-list .li:last-child{border-bottom:1px solid var(--line);}
+.link-list .li span{color:var(--ink-faint);font-family:var(--mono);font-size:11px;flex-shrink:0;width:18px;}
+
+.outro h1.headline{max-width:1100px;}
+/* conclusion cards */
+/* nav index */
+.nav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:1140px;}
+@media(max-width:860px){.nav-grid{grid-template-columns:repeat(2,1fr);}}
+.nav-card{border:1px solid var(--line);background:rgba(255,255,255,.02);padding:12px 14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:3px;transition:border-color .2s,background .2s;font-family:inherit;}
+.nav-card:hover{border-color:var(--cyan);background:rgba(34,236,224,.06);}
+.nav-num{font-family:var(--mono);font-size:9px;color:var(--ink-faint);letter-spacing:.08em;}
+.nav-label{font-family:var(--disp);font-weight:700;font-size:12.5px;color:var(--ink);line-height:1.2;}
+.nav-sub{font-size:10px;color:var(--ink-dim);line-height:1.3;margin-top:2px;}
+.nav-arr{font-size:13px;color:var(--cyan);margin-top:5px;}
+/* back-to-index button */
+#back-btn{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:46;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);background:rgba(255,255,255,.04);border:1px solid var(--line);padding:6px 14px;cursor:pointer;transition:all .2s;pointer-events:auto;}
+#back-btn:hover{color:var(--cyan);border-color:var(--cyan);}
+
+.wn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:1140px;margin-top:16px;}
+@media(max-width:860px){.wn-grid{grid-template-columns:repeat(2,1fr);}}
+.wn-card{border:1px solid var(--line);padding:10px 12px;background:rgba(255,255,255,.015);}
+.wn-cat{font-family:var(--mono);font-size:8.5px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px;}
+.wn-title{font-family:var(--disp);font-weight:600;font-size:11.5px;color:var(--ink);margin-bottom:4px;line-height:1.25;}
+.wn-body{font-size:10px;color:var(--ink-dim);line-height:1.45;}
+.concl-grid{display:flex;flex-direction:column;gap:7px;max-width:980px;}
+.concl-card{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:10px 14px;border:1px solid var(--line);background:rgba(255,255,255,.02);}
+.concl-num{font-family:var(--disp);font-weight:700;font-size:22px;color:rgba(34,236,224,.2);line-height:1;}
+.concl-body h4{font-family:var(--disp);font-weight:600;font-size:13px;color:var(--ink);margin-bottom:3px;line-height:1.25;}
+.concl-body p{font-size:11px;color:var(--ink-dim);line-height:1.5;}
+.outro .stat-grid{margin-top:50px;}
+
+.cover-hero{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:30px;}
+.cover-logo{font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:.3em;color:var(--ink-dim);}
+
+/* leads vs customers */
+.lvc-wrap{margin-top:10px;max-width:860px;}
+.lvc-totals{display:flex;gap:24px;margin-bottom:10px;align-items:flex-end;}
+.lvc-total-block .big{font-family:var(--disp);font-size:clamp(20px,2.4vw,30px);font-weight:700;line-height:1;}
+.lvc-total-block .sub{font-family:var(--mono);font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);margin-top:2px;}
+.lvc-legend{display:flex;gap:20px;margin-bottom:7px;}
+.lvc-leg-item{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-dim);}
+.lvc-swatch{width:18px;height:3px;border-radius:2px;}
+.lvc-table{width:100%;}
+.lvc-tr{display:grid;grid-template-columns:148px 1fr 1fr;gap:10px;align-items:center;padding:4px 0;border-top:1px solid var(--line);}
+.lvc-tr:last-child{border-bottom:1px solid var(--line);}
+.lvc-lbl{font-size:10.5px;color:var(--ink-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lvc-bar-cell{display:flex;align-items:center;gap:7px;}
+.lvc-bar-track{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;}
+.lvc-bar-fill{height:100%;border-radius:4px;}
+.lvc-pct{font-family:var(--mono);font-size:9.5px;font-weight:600;width:26px;text-align:right;flex-shrink:0;}
+.lvc-insight{margin-top:10px;padding:10px 14px;border-left:2px solid var(--orange);background:rgba(255,94,0,.05);max-width:860px;}
+.lvc-insight p{font-size:11px;color:var(--ink-dim);line-height:1.5;}
+.lvc-insight p b{color:var(--ink);}
+.crm-col-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);line-height:1.5;margin-bottom:9px;}
+.crmc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-width:1180px;}
+@media(max-width:900px){.crmc-grid{grid-template-columns:repeat(3,1fr);}}
+.crmc-card{border:1px solid var(--line-strong);cursor:pointer;user-select:none;background:rgba(255,255,255,.015);}
+.crmc-head{padding:6px 7px;font-family:var(--disp);font-weight:600;font-size:9.5px;line-height:1.2;display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:28px;}
+.crmc-chev{font-family:var(--mono);font-size:10px;transition:transform .25s ease;flex-shrink:0;opacity:.75;}
+.crmc-card.open .crmc-chev{transform:rotate(45deg);}
+.crmc-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.crmc-card.open .crmc-body{max-height:400px;}
+.crmc-body-inner{padding:6px 7px;display:flex;flex-direction:column;gap:4px;}
+.crmc-sub{font-size:10px;color:var(--ink-dim);line-height:1.35;border-left:2px solid var(--line-strong);padding-left:7px;}
+.crmc-sub.empty{font-style:italic;color:var(--ink-faint);border-left-color:transparent;}
+.crm-scroll-hint{font-family:var(--mono);font-size:10px;color:var(--ink-faint);margin-top:14px;text-transform:uppercase;letter-spacing:.06em;}
+
+/* pie chart */
+.pie-radial{position:relative;width:min(340px,72vw);aspect-ratio:1/1;margin:20px auto 0;}
+.pie-radial.small{width:min(280px,40vw);margin:0 auto;}
+.pie-dual-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;max-width:980px;align-items:start;}
+@media(max-width:480px){.pie-radial.small{width:min(160px,40vw);}.pie-dual-wrap{gap:8px;}}
+.pie-dual-col{display:flex;flex-direction:column;align-items:center;}
+.pie-dual-title{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim);margin-top:12px;text-align:center;}
+.pie-donut2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42%;height:42%;border-radius:50%;}
+.pie-donut2::after{content:'';position:absolute;inset:17%;border-radius:50%;background:var(--bg);}
+.slide.alt .pie-donut2::after{background:var(--bg2);}
+.pie-label{position:absolute;transform:translate(-50%,-50%);text-align:center;width:88px;pointer-events:none;}
+.pie-label b{display:block;font-family:var(--mono);font-weight:700;font-size:13px;line-height:1.1;}
+.pie-label span{display:block;color:var(--ink-dim);font-size:9px;margin-top:2px;line-height:1.2;letter-spacing:.01em;}
+@media(max-width:600px){.pie-label{width:70px;}.pie-label b{font-size:11px;}.pie-label span{font-size:8px;}}
+.pie-label.small-label{width:76px;}
+.pie-label.small-label b{font-size:12px;}
+.pie-label.small-label span{font-size:8.5px;margin-top:1px;}
+
+@media(max-width:780px){
+  .slide{padding:80px 6vw 90px;}
+  .stat-grid,.card-grid,.comp-row{grid-template-columns:1fr 1fr;}
+  .swot{grid-template-columns:1fr;}
+  .comp-row{grid-template-columns:1fr;}
+}
+
+/* ── ANIMATIONS ── */
+.slide-inner > *{opacity:0;transform:translateY(18px);transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1);}
+.slide.visible .slide-inner > *{opacity:1;transform:none;}
+.slide.visible .slide-inner > *:nth-child(1){transition-delay:.04s;}
+.slide.visible .slide-inner > *:nth-child(2){transition-delay:.14s;}
+.slide.visible .slide-inner > *:nth-child(3){transition-delay:.22s;}
+.slide.visible .slide-inner > *:nth-child(4){transition-delay:.30s;}
+.slide.visible .slide-inner > *:nth-child(5){transition-delay:.36s;}
+
+/* bars start at 0 width */
+.geo-fill,.ssb-fill,.lvc-bar-fill{width:0 !important;transition:width .9s cubic-bezier(.4,0,.2,1);}
+.slide.visible .geo-fill,.slide.visible .ssb-fill,.slide.visible .lvc-bar-fill{width:var(--bar-w) !important;}
+
+/* stat counter */
+.stat-num[data-target]{opacity:0;transition:opacity .4s ease .2s;}
+.slide.visible .stat-num[data-target]{opacity:1;}
+
+/* sector breadcrumb */
+#sector-crumb{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:45;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);pointer-events:none;transition:opacity .3s;opacity:0;}
+#sector-crumb.show{opacity:1;}
+
+/* pie tooltip */
+.pie-label{cursor:default;}
+.pie-label:hover b{filter:brightness(1.3);}
+.pie-label:hover span{color:var(--ink);}
+
+/* card hover lift */
+.card,.strat-card,.comp-card,.wn-card,.cs-card,.concl-card,.sc-sub-card{transition:transform .2s ease,border-color .2s ease,background .2s ease;}
+.card:hover,.strat-card:hover,.comp-card:hover,.wn-card:hover,.concl-card:hover{transform:translateY(-2px);}
+</style>
+</head>
+<body>
+
+<div id="chrome">
+  <div id="progress-bar"></div>
+  <div id="brand-tag">CARACOL<span>·</span>AM</div>
+  <div id="counter"><b id="cnum">01</b>/<span id="ctotal">00</span></div>
+  <div id="hint">Scroll or arrow keys ↑↓</div>
+  <div id="navarrows">
+    <div class="navbtn" id="upbtn">↑</div>
+    <div class="navbtn" id="downbtn">↓</div>
+  </div>
+  <button id="back-btn" onclick="scroller.scrollTo({top:window.innerHeight,behavior:'smooth'})">⊞ Index</button>
+</div>
+
+<div id="scroller"></div>
+
+<script>
+/* ============ DATA ============ */
+const SUBS = {
+  creative:["Architecture & Construction","Design & Furniture","Art","Entertainment"],
+  service:["3D Printing","Tool Shops / CNC","Model & Mold Shops","Parts Composite Producers","Roto Molding Producers"],
+  edu:["Research Centers","Education","Innovation / Competence Centers","Grants / Funds"],
+  ad:["Air Vehicles","Land Vehicles","Sea Vehicles","Space Systems"],
+  transp:["Automotive","Motorsport","Marine","Railway"],
+  energy:["Nuclear","Oil & Gas","Renewable","Industrial Machinery","Agriculture & Mining","Baths, Basins & Tool makers"]
+};
+
+const slides = [];
+const push = s => slides.push(s);
+
+/* ---------- FRONT MATTER ---------- */
+push({type:'cover'});
+push({type:'index'});
+
+push({type:'stats', kicker:'01 · Methodology', headline:'Workshops + market data',
+  cards:[
+    {n:'6', l:'Target sectors analyzed in depth'},
+    {n:'2025 → 2026', l:'Update on size, weights, decision makers, new per-sector sections'},
+    {n:'CRM+Mkt', l:'Integration of qualitative insights (workshops) and quantitative data (CRM, external research)'},
+  ],
+  lede:'For each segment: market size, geographical split, key trends, sub-segments, market needs + LFAM maturity, decision makers, competitors, positioning and winning strategy.'});
+
+push({type:'crm-cards', kicker:'02 · New CRM segmentation', headline:'12 flat segments <span class="accent">→</span> 7 macro segments',
+  oldLabel:'OLD — 12 flat, independent primary segments',
+  oldCols:[
+    {label:'Creative Industries', color:'#ff5e00', items:['Architecture','Construction','Design & Furniture','Art Installations / Sculptures','Props, sets, display supports']},
+    {label:'Service Bureau', color:'#3fe07a', items:['3D Printing','Tool Shops / CNC / Workshops','Parts composite producers','Models & mold shops','Roto molding producers']},
+    {label:'Edu / Acedemy / Research', color:'#ff2fd0', items:['Research Centers','Schools / Secondary education','Universities / Higher Education','Innovation / Competence Centers']},
+    {label:'Grants / Founds', color:'#b06bff', items:['Public','Private']},
+    {label:'Aerospace & Defense', color:'#ffcf3f', items:['Earth Vehicles','Air Vehicles / Drones','Air Vehicles / Helicopters','Air Vehicles / Airplanes','Air Vehicles / Satellites','Sea Vehicles / Drones','Sea Vehicles / Submarines','Sea Vehicles / Boats / Carriers']},
+    {label:'Automotive', color:'#22ece0', items:['Passenger vehicles','Cargo vehicles','Buses','Tractors','Motorbike']},
+    {label:'Motorsport', color:'#7fa9ff', items:['Race cars','Race bikes','Race boats','Race airplanes']},
+    {label:'Railways', color:'#5b8def', items:['Passengers trains','Tramways / Urban rail vehicles','Cargo trains']},
+    {label:'Marine', color:'#3454d1', items:['Small Boat / Vessel','Yacht','Passenger ship / Ferry','Container / Cargo ship']},
+    {label:'Energy', color:'#ff5c5c', items:['Oil & Gas','Renewable / Solar','Renewable / Hydro','Renewable / Wind']},
+    {label:'Industrial', color:'#9aa0a8', items:['Industrial Machinery','Baths & Basins','Agriculture']},
+  ],
+  newLabel:'NEW — 7 macro segments, cascading sub-segments',
+  newCols:[
+    {label:'Service Bureau', color:'#3fe07a', items:['3D Printing','Tool Shops / CNC / Workshops','Parts composite producers','Models & mold shops','Tool maker — inj molding / die casting / roto molding']},
+    {label:'Edu / Acedemy / Research', color:'#ff2fd0', items:['Research / innovation / competence centers','Education','Public institutions (funding bodies)']},
+    {label:'Creative Industries', color:'#ff5e00', items:['Architecture & Construction','Design & Furniture','Retail / props / display supports','Art Installations / Sculptures','Entertainment']},
+    {label:'Defense', color:'#ffcf3f', items:['Air Vehicles','Land Vehicles','Sea Vehicles','Space Vehicles']},
+    {label:'Transportation', color:'#5b8def', items:['Automotive & motorsport','Aerospace','Marine','Railways','Spaces']},
+    {label:'Energy', color:'#ff5c5c', items:['Extraction & Production','Logistics, Distribution & Storage','Equipment Manufacture','Chemicals']},
+    {label:'Industrial', color:'#9aa0a8', items:['Industrial Machinery','Baths & Basins','Agriculture','Mining']},
+  ]
+});
+
+push({type:'piechart', kicker:'03 · Lead base — N=6,355', headline:"Caracol's <span class=\"accent\">Leads Segments Split</span>",
+  data:[
+    {l:'Energy & Industrial', v:25, c:'#22ece0'},
+    {l:'Creative Industries', v:20, c:'#ff5e00'},
+    {l:'Transportation', v:20, c:'#f3f4f4'},
+    {l:'Service Bureau', v:7, c:'#3fe07a'},
+    {l:'Edu & Research', v:7, c:'#ffcf3f'},
+    {l:'Aerospace & Defense', v:6, c:'#ff5c5c'},
+    {l:'Other (unclassified)', v:15, c:'#5b6168'},
+  ],
+  lede:'"Other" groups companies with insufficient CRM data to be classified by sector — not actionable until further enriched.'});
+
+push({type:'piechart-dual', kicker:'04 · Customer base — N=366', headline:"Caracol's <span class=\"accent2\">Customer Segments Split</span>",
+  left:{title:'By client count', data:[
+    {l:'Creative Industries', v:24, c:'#22ece0'},
+    {l:'Energy & Industrial', v:23, c:'#f3f4f4'},
+    {l:'Service Bureau', v:17, c:'#ff5e00'},
+    {l:'Transportation', v:13, c:'#3fe07a'},
+    {l:'Edu & Research', v:7, c:'#ffcf3f'},
+    {l:'Aerospace & Defense', v:6, c:'#ff5c5c'},
+    {l:'Other', v:10, c:'#5b6168'},
+  ]},
+  right:{title:'By revenue', data:[
+    {l:'Service Bureau', v:28, c:'#ff5e00'},
+    {l:'Creative Industries', v:24, c:'#22ece0'},
+    {l:'Energy & Industrial', v:19, c:'#f3f4f4'},
+    {l:'Edu & Research', v:7, c:'#ffcf3f'},
+    {l:'Aerospace & Defense', v:6, c:'#ff5c5c'},
+    {l:'Transportation', v:5, c:'#3fe07a'},
+    {l:'Other', v:11, c:'#5b6168'},
+  ]},
+  lede:'Service Bureau is the largest revenue contributor (28%) despite being only third by client count (17%) — a significantly higher average deal size. Transportation shows the opposite pattern: 13% of clients but only 5% of revenue.'});
+
+push({type:'leads-vs-customers', kicker:'05 · Leads vs Customers', headline:'Leads <span class="accent">vs</span> Customers',
+  rows:[
+    {label:'Creative Industries',  leads:20, customers:24, note:''},
+    {label:'Transportation',       leads:20, customers:13, note:'↑ Interest ahead of conversion'},
+    {label:'Energy & Industrial',  leads:25, customers:23, note:''},
+    {label:'Service Bureau',       leads:7,  customers:17, note:'↑ High conversion rate'},
+    {label:'Edu & Research',       leads:7,  customers:7,  note:'Balanced'},
+    {label:'Aerospace & Defense',  leads:6,  customers:6,  note:'Balanced'},
+    {label:'Other',                leads:15, customers:10, note:'Unclassified leads'},
+  ],
+  n_leads:'6,355', n_customers:'366'
+});
+
+push({type:'key-insights'});
+push({type:'agenda'});
+
+
+
+/* ---------- SECTOR BUILDER ---------- */
+
+function sectorSet(cfg){
+  push({type:'sector-cover', ...cfg.cover});
+  push({type:'stats', kicker:cfg.tag+' · Market Size', headline:cfg.marketHeadline, cards:cfg.marketCards, lede:cfg.marketLede, sources:cfg.marketSources});
+  push({type:'geo-split', kicker:cfg.tag+' · Geographical Split', headline:cfg.geoHeadline, regions:cfg.geoRegions, lede:cfg.geoLede});
+  push({type:'stats', kicker:cfg.tag+' · Key Trends & Innovation Drivers', headline:cfg.trendHeadline, cards:cfg.trendCards});
+  push({type:'subseg-bars', kicker:cfg.tag+" · Caracol's Customers | Sub Segments", headline:cfg.custHeadline, rows:cfg.custRows, lede:cfg.custLede});
+  push({type:'maturity', kicker:cfg.tag+' · Market needs for LFAM tech', headline:'LFAM maturity by sub-segment', cards:cfg.maturityCards});
+  push({type:'dm', kicker:cfg.tag+' · Key Decision Makers & Channels', headline:'Who to talk to, where to find them', items:cfg.dmItems});
+  push({type:'swot', kicker:cfg.tag+" · Caracol's Positioning", headline:'Strengths · Opportunities · Threats · Weaknesses', s:cfg.s,o:cfg.o,t:cfg.t,w:cfg.w});
+  push({type:'competitors', kicker:cfg.tag+' · Competitors — OEM / Tech Manufacturers', headline:"Where we win, where we don't", competitors:cfg.competitors});
+  push({type:'strategy', kicker:cfg.tag+' · Winning Strategy', headline:cfg.stratHeadline, items:cfg.stratItems});
+  push({type:'links', kicker:cfg.tag+' · Resources', headline:'Case studies to use in pitches', items:cfg.caseStudies});
+}
+
+/* ---- 1. CREATIVE INDUSTRIES ---- */
+sectorSet({
+  tag:'CREATIVE INDUSTRIES',
+  cover:{seg:'Sector 1 / 6', name:'Creative Industries', sub:SUBS.creative,
+    lede:'Architecture, design, art and entertainment: creativity, skill and talent transformed into economically valuable products and services. Today\'s most AM-mature sub-segment for LFAM adoption.'},
+  marketHeadline:'Construction and furniture drive a <span class="accent">~$98B</span> addressable market',
+  marketCards:[{n:'~$20B',l:'Architecture & Construction · CAGR 5.0% to 2034'},{n:'~$65B',l:'Design & Furniture · CAGR 6–12% to 2033'},{n:'~$5B',l:'Art Installations · CAGR 19.8% to 2033'},{n:'~$8B',l:'Entertainment Fabrication · CAGR 8.7% to 2035'}],
+  marketLede:'The broader "Creative Industries" market (~$3B, CAGR 4.29%) includes sectors outside Caracol\'s scope — music, advertising, fashion. The figures above reflect only the sub-segments where LFAM technology is directly applicable.',
+  geoHeadline:'72% of the market sits <span class="accent">outside Europe</span>',
+  geoRegions:[
+    {name:'Europe', pct:28, note:'Caracol\'s strongest footprint today', highlight:true},
+    {name:'North America', pct:34, note:'Largely untapped — US entertainment & architecture'},
+    {name:'APAC', pct:25, note:'~$25B opportunity, fast-growing design hubs'},
+    {name:'Rest of World', pct:13, note:'MENA showing early traction'},
+  ],
+  geoLede:'Caracol\'s current commercial footprint is concentrated in Europe, but APAC alone represents a ~$25B opportunity in the sub-segments we serve, and North America adds a further 34% of the global market, largely untapped. Together, these two regions are the most significant geographic opportunity.',
+  trendHeadline:'Parametric design & <span class="accent">AI</span> driving adoption',
+  trendCards:[
+    {n:'75%+',l:'Mid-sized architecture & design firms with 3D modeling / BIM integrated into core processes'},
+    {n:'$10.5B',l:'Projected generative AI in manufacturing market by 2033, driven by AI-optimized product design'},
+    {n:'11.2%',l:'CAGR of the bespoke furniture market, from $36.2B (2024) to $104.7B by 2034'},
+    {n:'$3.9B',l:'US immersive experience market in 2024, growing at +21% per year since 2019'},
+  ],
+  custHeadline:'Construction leads revenue, Furniture leads client count',
+  custRows:[
+    {name:'Architecture & Construction', clients:35, revenue:55},
+    {name:'Design & Furniture',          clients:36, revenue:17},
+    {name:'Props, Sets & Display',       clients:25, revenue:16},
+    {name:'Entertainment',               clients:4,  revenue:12},
+    {name:'Art',                         clients:8,  revenue:null},
+  ],
+  custLede:'Construction leads Creative Industries revenue at 34%, followed by Architecture (21%) — together 55% of sector revenue despite a smaller client share. Design & Furniture is the largest sub-segment by client count (36%) but contributes only 17% of revenue, reflecting lower average deal sizes.',
+  subKey:'creative',
+  maturityCards:[
+    {dot:'green',name:'Design & Furniture',text:'Most AM-literate sub-segment; designers actively seek digital fabrication partners.',
+      needs:['One-off / limited-edition pieces with complex geometries','Direct digital manufacturing — no molds, no tooling']},
+    {dot:'yellow',name:'Architecture & Construction',text:'Awareness is growing (parametric design culture helps), but procurement inertia and traditional supply chains slow adoption.',
+      needs:['Custom facades, cladding & structural elements with complex geometry','Bespoke components with no tooling cost']},
+    {dot:'yellow',name:'Art',text:'Artists are open to experimentation, but budgets are project-dependent and awareness of LFAM specifically (vs SLA/FDM) is low.',
+      needs:['Large-scale single-piece prints with great aesthetic finishing','Realization of monumental concepts without casting or milling constraints']},
+    {dot:'red',name:'Entertainment',text:'Early stage, still dominated by traditional fabrication shops; some key players are exploring and could become trend setters.',
+      needs:['Large-scale props and set elements for themed environments','Short production runs with no tooling investment']},
+  ],
+  dmItems:[
+    {sub:'Architecture & Construction', roles:'Technical Director · Head of Manufacturing · Engineering Manager', ch:'LinkedIn & B2B email marketing · Salone del Mobile, Milan Design Week · industry newsletters'},
+    {sub:'Design & Furniture', roles:'Creative Director · Head of Digital Fabrication · Innovation Manager', ch:'Architecture and construction conferences · industry magazines and professional portals · Salone del Mobile'},
+    {sub:'Art', roles:'Innovation Manager · Technical Director · Artist', ch:'LinkedIn and Instagram · Art Basel, Venice Biennale · art fabricators & foundry networks'},
+    {sub:'Entertainment', roles:'CTO · Head of Digital Fabrication · Technical Director', ch:'LinkedIn & YouTube B2B · MIFA, GDC, CineEurope · production agency collaborations'},
+  ],
+  s:'Expert OEM in the Design & Creative sector due to company roots · design-driven founders and skilled in-house designers · high geometrical complexity expertise · Made in Italy · proven business cases',
+  o:'Collaborations with renowned brands (Molteni for Cartier) as flagship case studies · leverage top clients as showcases (Pixom) · expand in segments with existing traction (construction)',
+  t:'Strong brand awareness of key competitors · LFAM still weakly positioned in furniture (awareness, cost, finishing, skills gap) · traditional mindset, low openness to new materials & tech',
+  w:'Limited scalability (not suited for large-scale industrial production) · aesthetic consistency & repeatability challenges · design constraints (sharp angles, travel limits)',
+  competitors:[
+    {name:'CEAD / La Máquina', str:['Established robotic composite printing expertise','Strong reputation and iconic projects','Growing presence in MENA'], weak:['Less flexible for small-batch / rapid prototyping','Limited end-to-end service']},
+    {name:'Massivit', str:['Well-known brand in design and entertainment','High surface definition on finished product','Large-format printing speed'], weak:['Limited material customization','Less integrated end-to-end service','Expensive technology']},
+    {name:'Azure / CEAD', str:['Machines compatible with pellet and filament','Growing market partnerships'], weak:['Limited material customization','Less integrated end-to-end service']},
+  ],
+  stratHeadline:'Own the complexity, lead with Made in Italy',
+  stratItems:[
+    {h:'Own the complexity', t:'Large-format, monolithic, geometrically complex parts from 1 unit with no tooling, a capability no competitor replicates.'},
+    {h:'Lead with Made in Italy', t:'Design-driven founders and Italian roots are a unique brand asset in a sector where provenance matters as much as technology.'},
+    {h:'Use flagship clients as sales tool', t:'Molteni, Recarlo, Pixom, Jeff Koons, Valentino Rossi are proof points — every flagship must be packaged as a case study and actively used in outreach.'},
+    {h:'Sustainability as differentiator', t:'Caracol\'s portfolio of recycled and bio-based polymers is a direct answer to growing ESG pressure in luxury and architecture.'},
+    {h:'Expand beyond Europe', t:'APAC represents a ~$25B opportunity with almost no current presence. Japan and North America\'s entertainment fabrication market are the highest-priority entry points.'},
+  ],
+  ampActions:'Case studies — share with Marketing interesting applications we can communicate',
+  mktActions:'Market research — keep monitoring competitors, sector trends · digital social and search campaign promoting applications and whitepaper to create a profiled DB · press boosting case studies',
+  salesActions:'Keep updating CRM and organize all leads per segmentation · accelerate networking with existing contacts (designers, professors, architects, institutions) to develop word-of-mouth awareness on LFAM',
+  caseStudies:[
+    {t:'Recarlo — LFAM redefines luxury retail experience', u:'https://www.caracol-am.com/resources/case-studies/recarlo-lfam-luxury-retail'},
+    {t:'AM Unique transforms the desert into a Design Hub', u:'https://www.caracol-am.com/resources/case-studies/am-unique-design-hub-furniture-manufacturing-heron-am'},
+    {t:'PORTAL — A new era of furniture powered by Advanced Manufacturing', u:'https://www.caracol-am.com/resources/case-studies/portal-furniture-powered-by-advanced-manufacturing'},
+    {t:'Robotic 3D printing of custom design furniture', u:'https://www.caracol-am.com/resources/case-studies/3d-printed-design-furniture'},
+    {t:'World\'s Largest 3D Printed Architectural Structure — Proto21 Dubai', u:'https://www.caracol-am.com/resources/case-studies/worlds-largest-3d-printed-architectural-structure-dubai-proto21-heron-am'},
+    {t:'LFAM redefines construction — custom column formwork', u:'https://www.caracol-am.com/resources/case-studies/lfam-redefines-construction-industry-custom-column-formwork'},
+    {t:'"among-all" by Patricia Urquiola turns LFAM imperfection into design', u:'https://www.caracol-am.com/resources/case-studies/among-all-patricia-urquiola-lfam-design'},
+  ]
+});
+
+/* ---- 2. SERVICE BUREAU ---- */
+sectorSet({
+  tag:'SERVICE BUREAU',
+  cover:{seg:'Sector 2 / 6', name:'Service Bureau', sub:SUBS.service,
+    lede:'Companies that provide manufacturing services for a fee, letting customers choose between buying equipment or outsourcing production. The sector with the highest revenue per client.'},
+  marketHeadline:'A <span class="accent">~$44B</span> market, CAGR 7–9%',
+  marketCards:[{n:'~$44B',l:'Total service bureau market 2025, all sub-segments'},{n:'37.6%',l:'Tools & fixtures share — the largest application within 3D printing service bureaus'},{n:'$7.3B→$26.1B',l:'On-demand manufacturing-as-a-service, CAGR 20.4% to 2033'},{n:'~$4.2–5B',l:'Italy market — Europe\'s second-largest manufacturing country, a major AM adoption hub'}],
+  marketLede:'Germany leads Europe with ~29.9% of the regional AM market; Italy remains Caracol\'s strongest home market opportunity.',
+  geoHeadline:'North America (35%) remains <span class="accent">largely untapped</span>',
+  geoRegions:[
+    {name:'Europe', pct:30, note:'Strongest current presence — Italy, France, Germany', highlight:true},
+    {name:'North America', pct:35, note:'Largest region, largely untapped by Caracol'},
+    {name:'APAC', pct:25, note:'Fastest-growing — China, Japan, South Korea'},
+    {name:'Rest of World', pct:10, note:'Emerging markets'},
+  ],
+  geoLede:'Caracol\'s current presence is strongest in Europe (30%), but North America, the largest region at 35%, remains largely untapped. APAC at 25% is the fastest-growing region, driven by China, Japan and South Korea. Together, North America and APAC represent 60% of the global market.',
+  trendHeadline:'Hybrid manufacturing & <span class="accent">on-demand</span> accelerate',
+  trendCards:[
+    {n:'23.5%',l:'CAGR of the hybrid additive manufacturing machines market — $3.1B to $25.5B by 2035'},
+    {n:'40%',l:'Reduction in production time combining additive and subtractive on a single platform'},
+    {n:'22%',l:'Less raw material usage reported by producers switching from subtractive-only to hybrid additive'},
+    {n:'18%',l:'Improvement in material usage efficiency — reduced scrap and lower energy consumption'},
+    {n:'20.4%',l:'CAGR of the on-demand manufacturing-as-a-service market — $6.2B to $28.3B by 2033'},
+    {n:'18%',l:'CAGR of the 3D print service bureau market over the next decade'},
+    {n:'12.8%',l:'CAGR of the Manufacturing-as-a-Service market globally — $66.3B to $124.6B by 2032'},
+    {n:'30%',l:'Reduction in CAPEX for companies adopting on-demand platforms vs in-house equipment'},
+  ],
+  custHeadline:'3D Printing leads both client count and revenue',
+  custRows:[
+    {name:'3D Printing',               clients:51, revenue:60},
+    {name:'Tool Shops / CNC',          clients:29, revenue:19},
+    {name:'Parts Composite Producers', clients:19, revenue:20},
+    {name:'Model & Mold Shops',        clients:2,  revenue:null},
+  ],
+  custLede:'3D Printing leads both by client count (51%) and revenue (60%), confirming above-average deal sizes and Caracol\'s strongest foothold. Tool Shops are slightly below their weight (29% clients, 19% revenue); Parts Composite Producers punch above their weight (19% clients, 20% revenue).',
+  subKey:'service',
+  maturityCards:[
+    {dot:'green',name:'3D Printing',text:'Already operating in the AM world — strong understanding of the technology. Opportunity: upgrading from small to large-format LFAM.',
+      needs:['Large parts — market demand for large-format AM','Clear ROI justification vs existing processes']},
+    {dot:'green',name:'Tool Shops / CNC / Workshops',text:'Growing interest in hybrid manufacturing as a way to reduce machining time and cost on large parts.',
+      needs:['Flexibility to produce large fixtures for milling and measuring','Hybrid manufacturing capability']},
+    {dot:'yellow',name:'Model and Mold Shops',text:'Familiar with prototyping and tooling cycles — LFAM is a direct alternative to traditional mold manufacturing.',
+      needs:['Ease of use / training','Efficiency in lead time vs traditional']},
+    {dot:'yellow',name:'Parts Composite Producers',text:'Established processes (autoclave, hand layup) are deeply embedded; growing interest in LFAM for tooling applications.',
+      needs:['Robust ROI','Machine ROI and material costs']},
+    {dot:'red',name:'Roto Molding Producers',text:'A highly specific process — LFAM largely unknown as an alternative, niche opportunity in customization and small series.',
+      needs:['Cost savings on small-series production','Customization without tooling investment']},
+  ],
+  dmItems:[
+    {sub:'3D Printing / Tool Shops', roles:'CEO/Founder · CTO/Head of R&D · Engineering Manager · Technical Director', ch:'LinkedIn · Formnext, JEC, MECSPE · technical webinars · whitepapers on real-world applications'},
+    {sub:'Model and Mold Shop', roles:'Head of Manufacturing · Plant Manager · Procurement Manager', ch:'EMO, MECSPE, Hannover Messe · on-site demonstrations · CNC machine supplier networks'},
+    {sub:'Parts Composite / Roto Molding', roles:'CTO · Head of Manufacturing · Materials Engineer', ch:'JEC World · marine/aerospace networks · K Show · application-focused workshops'},
+  ],
+  s:'Born as a Service Bureau with strong application-driven DNA · easily scalable technology · first user of our own technology · broad applications portfolio · turnkey integrated platform',
+  o:'Strategic collaboration with partners for rapid market scaling · Manufacturing Partner Program reduces entrepreneurial risk · reshoring trend fuels need for cost-effective local manufacturing',
+  t:'Traditional services may be "disappointed" expecting an easier process · smaller service companies with limited budgets may opt for cheaper entry-level pellet machines',
+  w:'High initial investment for companies new to AM · technology not yet fully standardized · technological gap in throughput and speed with some hardware',
+  competitors:[
+    {name:'CEAD', str:['Higher credibility due to longer market presence','Long partnership with brands like Airtech','Solid hardware quality perception'], weak:['Less customer-centric','Less flexible for niche/custom projects','Limited turnkey platform']},
+    {name:'Belotti', str:['Active in tool shops','Strong customer loyalty','Very fast large-format printing'], weak:['Recognized mainly in signage/furniture','Limited cross-sector applications','Higher cost for industrial users']},
+    {name:'AMLAB / Thermwood', str:['Strong industrial CNC know-how','Robust machines','High-quality hybrid CNC solutions'], weak:['Less flexible, smaller AM/robotics integration','Limited end-to-end solution','Less customer-centric']},
+  ],
+  stratHeadline:'Sell ROI, not technology',
+  stratItems:[
+    {h:'Open a new category nobody else can serve', t:'Large-format jobs that no other bureau can take: immediate competitive differentiation and premium pricing.'},
+    {h:'Sell ROI, not technology', t:'Service bureaus buy on economics: pellet cost vs filament, payback period, revenue per job. The manufacturing partner program reduces entry risk.'},
+    {h:'Target 3D Printing bureaus first', t:'Most AM-literate sub-segment, already understands the value of upgrading to large-format — fastest path to conversion.'},
+    {h:'Let clients sell for you', t:'Service bureaus operate in tight networks — when Solidtech or Treddy demonstrate profitability with LFAM, others take notice.'},
+    {h:'Own the industrial positioning', t:'Smaller competitors are entering with cheaper systems; Caracol must own the "serious industrial platform" positioning before the market gets crowded.'},
+  ],
+  ampActions:'Client Talks — e.g. Solid Tech, Refraschini, Forms et Volumes, Duqueine, Treddy',
+  mktActions:'Market research — expand knowledge of sector and competitors · digital social/search campaign promoting applications and whitepaper · content with strong client case studies as public endorsement',
+  salesActions:'Outreach/BD to find new leads from existing network · keep CRM clean and segmented · strategic partner distributors — go direct on AM, use leasing/rental distributors for the traditional sector',
+  caseStudies:[
+    {t:'3D printed autoclave cure tooling for the automotive industry', u:'https://www.caracol-am.com/resources/case-studies/3d-printed-autoclave-cure-tooling-automotive'},
+    {t:'3D printed tools for aircraft manufacturing', u:'https://www.caracol-am.com/resources/case-studies/3d-printed-tools-aircraft-manufacturing'},
+    {t:'LFAM aerospace composite parts with 3D printed tooling', u:'https://www.caracol-am.com/resources/case-studies/lfam-aerospace-composite-parts-3d-printed-autoclave-molds'},
+    {t:'Duqueine sets new standards in racing car development with LFAM', u:'https://www.caracol-am.com/resources/case-studies/duqueine-automotive-racing-car-development'},
+    {t:'Formes et Volumes — composite lamination tools for aerospace', u:'https://www.caracol-am.com/resources/case-studies/formes-et-volumes-robotic-lfam-composite-lamination-tools-aerospace'},
+    {t:'Client Talks — Formes et Volumes | Robotic LFAM for Jigs and Molds', u:'https://www.caracol-am.com/resources/case-studies/client-talks-formes-et-volumes-robotic-lfam-jigs-molds'},
+  ]
+});
+
+/* ---- 3. EDU, RESEARCH & GRANTS ---- */
+sectorSet({
+  tag:'EDU, RESEARCH & GRANTS',
+  cover:{seg:'Sector 3 / 6', name:'Edu, Research & Grants', sub:SUBS.edu,
+    lede:'Educational initiatives, academic research and funding opportunities, supporting the development and dissemination of knowledge through programs, projects and grants.'},
+  marketHeadline:'<span class="accent">$3.8 trillion</span> in global R&D spending — a historic high',
+  marketCards:[{n:'$3.8T',l:'Global R&D spending 2024, ~2% of global GDP'},{n:'42%',l:'Asia\'s share of global R&D spend 2025, up from 34% in 2020'},{n:'€15B+',l:'Horizon Europe Cluster 4 budget — advanced manufacturing & materials'},{n:'€6–8M',l:'Per project under Horizon CL4 advanced manufacturing calls, TRL 6–7'}],
+  marketLede:'China reached effective parity with the US in R&D spend ($1.05T vs $1.07T) — the sharpest reversal of R&D leadership in the modern era.',
+  geoHeadline:'North America (35%) and APAC (13% CAGR) <span class="accent">outpace</span> the home market',
+  geoRegions:[
+    {name:'Europe', pct:25, note:'Home market — existing partnerships (ESA, PoliMi)', highlight:true},
+    {name:'North America', pct:35, note:'Largest R&D spender globally — largely untapped'},
+    {name:'APAC', pct:30, note:'CAGR 13% — Singapore, Japan, Australia accelerating'},
+    {name:'Rest of World', pct:10, note:'Emerging hubs in Middle East & South America'},
+  ],
+  geoLede:'Caracol\'s presence is strongest in Europe, aligned with existing research partnerships (ESA, Politecnico di Milano, Deremco). Priority targets in APAC include Singapore, Japan and Australia, where government investment in advanced manufacturing education is accelerating.',
+  trendHeadline:'Funding converges on <span class="accent">advanced manufacturing</span>',
+  trendCards:[
+    {n:'73%',l:'OECD R&D performed by the business sector — driving closer industry-academia collaboration'},
+    {n:'60',l:'European partnerships in Horizon Europe 2025–2027 covering advanced manufacturing & materials'},
+    {n:'$384B',l:'Global VC deal value in 2024, recovering with significant flows into deep tech & manufacturing'},
+    {n:'+7.7%',l:'VC deal value growth in 2024, driven by AI and deep tech megadeals'},
+    {n:'100%',l:'New Horizon Europe grant calls require measurable environmental impact and lifecycle assessment'},
+    {n:'€6–8M',l:'Per project under Horizon CL4 advanced manufacturing calls — TRL 6–7, open to SMEs & universities'},
+    {n:'2026',l:'Horizon Europe call for AI-improved advanced manufacturing — direct opportunity for Caracol IoT'},
+    {n:'~10%',l:'CAGR of lab automation and digital integration in research infrastructure'},
+  ],
+  custHeadline:'Education drives revenue (71%)',
+  custRows:[
+    {name:'Education',                    clients:47, revenue:71},
+    {name:'Innovation / Competence Ctrs', clients:7,  revenue:15},
+    {name:'Research Centers',             clients:40, revenue:12},
+    {name:'Grants / Funds',               clients:6,  revenue:2},
+  ],
+  custLede:'Education dominates revenue at 71% despite representing 47% of clients, confirming above-average deal sizes driven by institutional platform sales and training programs. Innovation Centers punch above their weight: 7% of clients but 15% of revenue.',
+  subKey:'edu',
+  maturityCards:[
+    {dot:'green',name:'Research Centers',text:'Already exposed to AM through research projects. ESA, Fraunhofer, Tecnalia are direct proof points.',
+      needs:['Reliability, repeatability & compliance with research standards','Flexibility for interdisciplinary projects']},
+    {dot:'yellow',name:'Education',text:'Growing interest but slow adoption due to long procurement cycles and constrained budgets. Politecnico Milano is an advanced case.',
+      needs:['Scalable solutions for student training and faculty research','Compliance with safety and academic standards']},
+    {dot:'yellow',name:'Innovation / Competence Centers',text:'Most receptive sub-segment — their mandate is to adopt and demonstrate innovative technologies, with more flexible budgets.',
+      needs:['Flexible platforms for testing new materials & processes','Project-based scalability']},
+    {dot:'green',name:'Grants / Funds',text:'Not a technology user — it\'s a funding mechanism. LFAM maturity does not apply to this sub-segment.',
+      needs:['Technical feasibility for funded projects','Reliable partners able to deliver on time']},
+  ],
+  dmItems:[
+    {sub:'Research Centers', roles:'Director/GM · Head of Research · Principal Investigator · Lab Director', ch:'Direct email to Lab Directors/PIs · research conferences · academic journals · university TTOs'},
+    {sub:'Education', roles:'Rector/President · Dean · Department Head · Fab Lab Manager', ch:'Direct contact with Department Heads · educational fairs · academic partnerships · procurement portals'},
+    {sub:'Innovation Centers', roles:'Managing Director · Head of Innovation · Program Manager', ch:'Innovation/tech hub networking events · industry associations · pilot project proposals'},
+    {sub:'Grants / Funds', roles:'Program Director · Funding Manager · Investment Director', ch:'Direct emails/RFP submissions · government or EU grant portals · industry consortiums'},
+  ],
+  s:'Industrial value proposition · proprietary IoT software for process analysis and optimization · Caracol\'s team is 25% R&D — great for communication · proven research collaborations (ESA Grand Challenge, Deremco)',
+  o:'Growing EU and national funding programs (Horizon Europe, PNRR) · AI (upcoming) for advanced applications · low-cost product for easier access to high schools and universities',
+  t:'Without a dedicated value proposition, risk of being perceived as an industrial supplier rather than a research partner · long public procurement cycles favor already-accredited suppliers',
+  w:'Premium pricing vs typically constrained academic and public institution budgets · tender requirements often don\'t match our standard products · no dedicated academic pricing model',
+  competitors:[
+    {name:'Thermwood (LSAM)', str:['Dedicated LSAM Research Lab at Purdue University','Proven track record in govt/defense R&D (Boeing, Navy ManTech)'], weak:['Limited presence in Europe','Highly focused on industrial/defense','Limited end-to-end service']},
+    {name:'Ultimaker / Stratasys', str:['EMEA Educational Fund (up to €50K for accredited institutions)','Large installed base in European universities (TU Berlin, Aalborg, Kingston…)'], weak:['Standard FFF technology, limited material portfolio','Positioned for didactic prototyping, not complex grant-funded R&D']},
+    {name:'EWI / Meltio', str:['Integration with existing machines / hybrid setups','Compact, modular systems'], weak:['Niche focus (metal only)','Limited experience in educational environments','Smaller company footprint / support network']},
+  ],
+  stratHeadline:'Position as a research partner, not a supplier',
+  stratItems:[
+    {h:'Position as a research partner', t:'The way to win in EDU is not selling a machine — it\'s co-developing research projects and publishing together.'},
+    {h:'Lead with grant eligibility', t:'Horizon Europe calls (€6–8M per project) are a direct entry point — help institutions build proposals where LFAM is the enabling technology.'},
+    {h:'Target Research Centers & Innovation Hubs first', t:'Most AM-literate sub-segment with the fastest decision cycle and most flexible budgets — ESA, Fraunhofer and Tecnalia open university doors.'},
+    {h:'Make training & ease of use a selling point', t:'Limited internal technical capabilities is the main adoption barrier in EDU. Caracol\'s training programs turn a weakness into a differentiator.'},
+    {h:'Use research output as marketing', t:'Every paper or case study co-authored with an institution builds credibility in a sector that runs on peer validation.'},
+  ],
+  ampActions:'Visits/workshops with researchers based on specific projects in Caracol · collaborations on projects',
+  mktActions:'Market research on the sector · speaking at university events · whitepapers, case studies and articles leveraging R&D projects',
+  salesActions:'Keep CRM clean and segmented · accelerate networking with existing contacts · identify advisors/key advocates (Apollo) · project with specialized Education resellers to find new tenders',
+  caseStudies:[
+    {t:'Caracol\'s LFAM technology drives production of a Next-Generation Stratospheric Gondola', u:'https://www.caracol-am.com/resources/case-studies/lfam-technology-next-generation-stratospheric-gondola'},
+    {t:'Caracol working to bridge the gap on sustainable manufacturing', u:'https://www.caracol-am.com/resources/case-studies/caracol-sustainable-manufacturing'},
+    {t:'Pressurized Tanks for Space with WAAM', u:'https://www.caracol-am.com/resources/case-studies/pressurized-tanks-space-waam'},
+  ]
+});
+
+/* ---- 4. AEROSPACE & DEFENSE ---- */
+sectorSet({
+  tag:'AEROSPACE & DEFENSE',
+  cover:{seg:'Sector 4 / 6', name:'Aerospace & Defense', sub:SUBS.ad,
+    lede:'Development, production and maintenance of advanced technologies for aviation, space and security applications. Caracol\'s work is strictly dedicated to defense — never for offensive purposes.'},
+  marketHeadline:'An <span class="accent">$847B</span> market at a historic high',
+  marketCards:[{n:'$847B',l:'Global A&D market 2025, growing to $1,185B by 2030, CAGR 7.1%'},{n:'$5.2B',l:'AM market in A&D 2025 → $9.9B by 2029, CAGR 17.4%'},{n:'$626B',l:'Global space economy 2025 → over $1T by 2034, CAGR 12%'},{n:'$63.3B',l:'Lockheed Martin, the top defense contractor by 2024 revenue'}],
+  marketLede:'Italy\'s Leonardo ranks 11th globally with ~$12.87B in defense revenue — a key strategic account for Caracol given proximity and existing Italian industrial relationships.',
+  geoHeadline:'North America leads at 45%, but <span class="accent">APAC grows fastest</span>',
+  geoRegions:[
+    {name:'North America', pct:45, note:'Dominant — Lockheed, Boeing, Northrop, US DoD'},
+    {name:'Europe', pct:25, note:'Accelerating post-2022 — NATO spend increase', highlight:true},
+    {name:'APAC', pct:22, note:'Fastest-growing — China, India, South Korea'},
+    {name:'Rest of World', pct:8, note:'Middle East & Gulf defense buildout'},
+  ],
+  geoLede:'North America leads with ~45% of the global A&D market, driven by major OEMs and sustained government defense spending. Asia Pacific is the fastest-growing region, fueled by rising defense budgets in China, India and South Korea. Europe is accelerating rapidly post-2022.',
+  trendHeadline:'Rearmament & <span class="accent">space economy</span> drive demand',
+  trendCards:[
+    {n:'$2.4T',l:'Global military spending in 2024 — an all-time high, NATO members accelerating rearmament'},
+    {n:'40%',l:'Increase in European defense spending since 2022 — sovereign supply chain strategies accelerating'},
+    {n:'$5.2B',l:'A&D additive manufacturing market 2025 → $9.9B by 2029, CAGR 17.4%'},
+    {n:'20%+',l:'CAGR of the aerospace AM market through 2035 — AM enables 40–60% weight reduction'},
+    {n:'$626B',l:'Global space economy 2025 — projected to exceed $1T by 2034 at 12% CAGR'},
+    {n:'78%',l:'Of space economy growth driven by the commercial sector — one launch every 28h in H1 2025'},
+    {n:'33%',l:'CAGR of the SAF market — from $2.7B in 2025 to $40B by 2034'},
+    {n:'65%',l:'Of aviation emissions reductions to net-zero expected from SAF — making lightweighting critical'},
+  ],
+  custHeadline:'Air Vehicles drives 91% of revenue',
+  custRows:[
+    {name:'Air Vehicles',   clients:70, revenue:91},
+    {name:'Space Vehicles', clients:17, revenue:5},
+    {name:'Sea Vehicles',   clients:13, revenue:4},
+    {name:'Land Vehicles',  clients:null, revenue:null},
+  ],
+  custLede:'Air Vehicles completely dominates both by client count (70%) and revenue (91%), confirming it as the undisputed core of the segment. Space punches above its weight: 17% of clients but only 5% of revenue — relationships present but not yet at full commercial scale.',
+  subKey:'ad',
+  maturityCards:[
+    {dot:'green',name:'Air Vehicles',text:'AM is widely adopted for tooling, jigs and fixtures. Airbus, Boeing and their Tier 1 suppliers already actively use composite AM tooling.',
+      needs:['Reduced prototype lead times','Lightweight, high-performance components']},
+    {dot:'yellow',name:'Land Vehicles',text:'Growing interest for rapid prototyping and low-volume structural parts, with slower adoption due to different certification requirements.',
+      needs:['Rapid prototyping and low-volume production','Composite and high-strength materials']},
+    {dot:'yellow',name:'Sea Vehicles',text:'On-demand part production and composite tooling for naval vessels is gaining traction — still early adoption.',
+      needs:['On-demand part production','Tooling for composite laminates']},
+    {dot:'green',name:'Space Systems',text:'One of the most advanced sub-segments for AM adoption — lightweight structures, pressurized tanks and satellite components. ESA and D-Orbit are direct proof points.',
+      needs:['Large-format, lightweight structures','Precision & repeatability']},
+  ],
+  dmItems:[
+    {sub:'Air Vehicles', roles:'R&D/Engineering Manager · Program Manager · Tooling Manager', ch:'Direct email/LinkedIn · Paris Air Show, Farnborough · technical webinars'},
+    {sub:'Land Vehicles', roles:'R&D/Engineering Manager · Manufacturing Manager · CEO (SMEs)', ch:'Eurosatory, DVD · on-site demos at workshops · LinkedIn / engineering forums'},
+    {sub:'Sea Vehicles', roles:'Engineering Manager · Program Manager · Tooling Manager', ch:'IBEX, Seaquip · marine & defense press · webinars with applied case studies'},
+    {sub:'Space Systems', roles:'R&D/Technical Director · Program Manager · Head of Systems Engineering', ch:'Satellite 2026 · direct outreach to Program Managers · R&D consortia'},
+  ],
+  s:'The market is recognizing Caracol\'s skill in applications · multi-material capability (polymer + WAAM) · growing aerospace and defense references (Leonardo, D-Orbit, NP Aerospace)',
+  o:'A market where little has been done so far, with little real competition · eVTOLs not yet flying in the EU, but already in China · qualified manufacturing partners (e.g. AES)',
+  t:'Well-funded US LFAM competitors (Thermwood, AMLAB) entering the European market · increasingly stringent regulations on polymer materials',
+  w:'Lack of expertise in application · behind on material and component qualification (metal) · still limited positioning in defense due to a lack of applications to show',
+  competitors:[
+    {name:'Thermwood / AMLAB', str:['Well-funded US LFAM players entering Europe','Established in aerospace tooling','Strong industrial reliability'], weak:['Less customer-centric and operational support','Less flexible on hybrid workflows','Absence of metal/WAAM offering']},
+    {name:'CEAD', str:['Growing presence in robotic composite printing','Strong local presence in MENA'], weak:['Limited end-to-end application support','Limited brand awareness in key European markets']},
+    {name:'Belotti / Ingersoll', str:['Mature industrial large-format platform','Strong tooling market penetration','High production robustness'], weak:['More rigid system architecture','Less flexibility in robotic configurations','Lower customization adaptability']},
+  ],
+  stratHeadline:'Start with tooling, lead with polymer',
+  stratItems:[
+    {h:'Start with tooling', t:'Tooling (jigs, fixtures, cure molds) is the fastest entry point — lower certification barrier, immediate cost and lead time advantage.'},
+    {h:'Lead with polymer', t:'For qualified polymer applications, certification requirements are already lower and simpler — Caracol\'s primary competitive advantage vs metal-focused competitors.'},
+    {h:'Qualify through partnerships', t:'Becoming an approved supplier takes time and money — the fastest route is through qualified manufacturing partners (e.g. AES) and OEM endorsements.'},
+    {h:'Target eVTOL & Space as growth bets', t:'eVTOL is emerging in China before the EU — early positioning now is key. Space is already LFAM-active (ESA, D-Orbit) and growing toward $1T by 2034.'},
+    {h:'Build the case library', t:'Every new project — NP Aerospace, Leonardo, D-Orbit — must be documented and published quickly. Credibility in A&D is built through demonstrated applications.'},
+  ],
+  ampActions:'Business case with Politecnico di Milano (FlyMi) · in-depth scientific report for publication (PC tooling by Duqueine)',
+  mktActions:'Market research — keep monitoring competitors and trends · digital campaign promoting applications and whitepaper · press boosting case studies/projects',
+  salesActions:'Keep CRM clean and segmented · strategic partner distributors · Apollo for key decision maker lists and ad hoc messaging · invest in OEM projects to reach their suppliers',
+  caseStudies:[
+    {t:'Shaping the manufacturing of industrial tooling with LFAM', u:'https://www.caracol-am.com/resources/case-studies/shaping-manufacturing-industrial-tooling-large-format-3d-printing'},
+    {t:'High-Precision Autoclave Cure Tools for Aerospace', u:'https://www.caracol-am.com/resources/case-studies/high-precision-autoclave-cure-tools-aerospace'},
+    {t:'LFAM aerospace composite parts with 3D printed tooling', u:'https://www.caracol-am.com/resources/case-studies/lfam-aerospace-composite-parts-3d-printed-autoclave-molds'},
+    {t:'Pressurized Tanks for Space with WAAM', u:'https://www.caracol-am.com/resources/case-studies/pressurized-tanks-space-waam'},
+    {t:'NP Aerospace — Mastiff suspension & differential carrier with Vipra AM', u:'https://www.caracol-am.com/resources/case-studies/np-aerospace-mastiff-suspension-differential-carrier-vipra-am'},
+    {t:'Proto21 — 3D printed full-scale Seaglider mockup for REGENT Craft', u:'https://www.caracol-am.com/resources/case-studies/proto21-heron-am-seaglider-mockup-regent-craft-uae'},
+  ]
+});
+
+/* ---- 5. TRANSPORTATION ---- */
+sectorSet({
+  tag:'TRANSPORTATION',
+  cover:{seg:'Sector 5 / 6', name:'Transportation', sub:SUBS.transp,
+    lede:'Automotive and Motorsport, Marine, and Railways, each driving innovation in mobility and connectivity. Marine is today Caracol\'s most commercially mature sub-segment.'},
+  marketHeadline:'<span class="accent">~$2.9 trillion</span> combined sector value',
+  marketCards:[{n:'$2,204B',l:'Automotive 2025 → $2,823B by 2033, CAGR 2.79%'},{n:'$398B',l:'Marine 2025 → $492B by 2030, CAGR 4.33%'},{n:'$9.5B',l:'Motorsport 2025 → $18.8B by 2033, CAGR 10.07% — the fastest growing'},{n:'$332B',l:'Railway 2025 → $461B by 2033, CAGR 3.52%'}],
+  marketLede:'70%+ of large automotive & transportation manufacturers have already integrated AM into their production lines. Polymers dominate with 54% of automotive AM market share — directly relevant to Caracol\'s pellet-based LFAM process.',
+  geoHeadline:'APAC at 38%, Europe remains <span class="accent">the home market</span>',
+  geoRegions:[
+    {name:'APAC', pct:38, note:'Dominant — China & Japan automotive + shipbuilding'},
+    {name:'Europe', pct:28, note:'Home market — premium auto, luxury marine, rail', highlight:true},
+    {name:'North America', pct:22, note:'Significant untapped opportunity'},
+    {name:'Rest of World', pct:12, note:'Emerging automotive & marine markets'},
+  ],
+  geoLede:'Asia Pacific dominates with ~38%, driven by China and Japan\'s automotive output and shipbuilding leadership. Europe at 28% is our strongest home market, particularly in premium automotive, luxury marine and advanced rolling stock. North America (22%) represents a significant untapped opportunity.',
+  trendHeadline:'Electrification & <span class="accent">lightweighting</span> reshape the sector',
+  trendCards:[
+    {n:'18.7M',l:'Global EV sales projected for 2025, growth slowing to 7.4%'},
+    {n:'32%',l:'Weight reduction achieved by GM using CF-reinforced 3D-printed polymer parts'},
+    {n:'$5.93B',l:'Automotive 3D printing market 2025 → $23.2B by 2035, CAGR 14.8%'},
+    {n:'IMO 2028',l:'Carbon pricing for shipping — driving demand for lightweight composite structures'},
+  ],
+  custHeadline:'Marine leads both client count and revenue',
+  custRows:[
+    {name:'Marine',              clients:53, revenue:50},
+    {name:'Automotive',          clients:38, revenue:47},
+    {name:'Railway',             clients:6,  revenue:2},
+    {name:'Motorsport',          clients:3,  revenue:1},
+  ],
+  custLede:'Marine dominates both by client count (53%) and revenue (50%): Caracol\'s core Transportation sub-segment with consistent deal sizes. Automotive punches slightly above its weight (38% clients, 47% revenue). Railways and Motorsport remain negligible in revenue terms.',
+  subKey:'transp',
+  maturityCards:[
+    {dot:'yellow',name:'Automotive',text:'Large OEMs are integrating AM for tooling and prototyping but mostly with small-format technologies. LFAM awareness is growing.',
+      needs:['Composite tooling at lower cost & lead time','Functional prototypes from CAD in days']},
+    {dot:'yellow',name:'Motorsport',text:'Most AM-literate sub-segment in Transportation: rapid design cycles, extreme performance requirements and low volumes make LFAM immediately competitive.',
+      needs:['Lightweight structural & aerodynamic components','Functional parts from CAD in days']},
+    {dot:'yellow',name:'Marine',text:'Growing interest in the luxury yacht segment — Ferretti, San Giorgio, Treddy show early traction. Large-format capability is a clear differentiator.',
+      needs:['Large monolithic composite superstructures','Bespoke yacht interiors & hull components']},
+    {dot:'green',name:'Railway',text:'Interest in lightweight interiors and spare parts on-demand, but fire/smoke certification requirements and long procurement cycles slow adoption. Alstom is an early mover.',
+      needs:['Lightweight interior panels & structural components','On-demand spare parts for legacy fleets']},
+  ],
+  dmItems:[
+    {sub:'Automotive', roles:'CTO/Head of R&D · Production/Plant Manager · Program Manager', ch:'IAA, MECSPE, Hannover Messe · direct B2B outreach via LinkedIn · OEM supplier networks'},
+    {sub:'Motorsport', roles:'Technical Director/CTO · R&D/Innovation Manager · Project Manager', ch:'Racing events & paddock networking · Autosport International · co-marketing with case studies (Duqueine, Motodromo)'},
+    {sub:'Marine', roles:'CEO · Head of Production · Naval Architect / Yacht Designer', ch:'METS, Cannes Yachting Festival, Boot Düsseldorf · yacht design networks'},
+    {sub:'Railway', roles:'CEO/Managing Director · Program Manager · Engineering Manager', ch:'InnoTrans, Railtex, Eurail · framework agreement networks (Alstom, Siemens Mobility)'},
+  ],
+  s:'Integrated large-format additive + hybrid manufacturing platform · advanced composite and lightweight expertise · flexible, low-volume, customized production · growing marine track record (Ferretti, V2, Freeman Boatworks)',
+  o:'Electrification trend driving lightweighting needs · growing demand for flexible manufacturing and reshoring (EU & US) · marine luxury and motorsport segments favoring innovation and customization',
+  t:'Strong competition from established AM players · conservative procurement processes in automotive and rail · price sensitivity in high-volume automotive manufacturing',
+  w:'High initial investment vs traditional manufacturing · not always the most cost-effective option for high-volume production · limited automotive sector penetration',
+  competitors:[
+    {name:'Anisoprint / Markforged', str:['Strong production capacity and DfAM support','Broad technology portfolio','Flexible service model (low entry barrier)'], weak:['No proprietary large-format robotic platform','Less focus on large structural parts','More service-based than technology-provider']},
+    {name:'Wire Arc / MX3D', str:['Strong expertise in large-scale metal AM','Advanced process control software (MetalXL)','High credibility in certified metal applications'], weak:['Narrower material portfolio (primarily metal)','Less focus on full turnkey ecosystems','Limited presence in marine']},
+    {name:'CEAD / Ingersoll', str:['Strong presence in composite LFAM','Established in marine and tooling markets','Hybrid additive + CNC systems'], weak:['Less vertically integrated ecosystem','Less service-oriented engineering support','Lower customization adaptability']},
+  ],
+  stratHeadline:'Start with motorsport, own the low-volume niche',
+  stratItems:[
+    {h:'Start with motorsport', t:'Most AM-literate sub-segment with the fastest decision cycle and no AVL barrier. Every motorsport win opens doors in automotive and marine.'},
+    {h:'Lead with tooling', t:'Lowest certification barrier across all sub-segments, immediate ROI, proven in automotive and marine.'},
+    {h:'Own the low-volume niche', t:'1 to 100 units is where Caracol wins — custom vehicles, luxury yachts, special series, railway refurbishment. Traditional manufacturing cannot compete here.'},
+    {h:'Consolidate marine', t:'Ferretti, San Giorgio, V2, Treddy — already a strong client base. Priority is to consolidate, publish case studies and expand into adjacent shipyards.'},
+    {h:'Enter railways through spare parts', t:'Spare parts bypass the AVL entirely — reproducing legacy components on-demand requires no supplier qualification. Alstom is the proof point.'},
+  ],
+  ampActions:'Business case: Catamaran, Alstom bumper, Porsche car roof · in-depth scientific report (e.g. Dallara projects)',
+  mktActions:'Market research — keep monitoring competitors and trends · digital campaign promoting applications and whitepaper · press boosting case studies/projects',
+  salesActions:'Keep CRM clean and segmented · strategic partner distributors · Apollo for key decision maker lists · invest in OEM projects to reach their suppliers',
+  caseStudies:[
+    {t:'From digital to track: mold-free sports car roof powered by robotic LFAM', u:'https://www.caracol-am.com/resources/case-studies/mold-free-sports-car-roof-robotic-lfam-technology'},
+    {t:'Duqueine sets new standards in racing car development with LFAM', u:'https://www.caracol-am.com/resources/case-studies/duqueine-automotive-racing-car-development'},
+    {t:'Engineering the next generation of marine stern structures', u:'https://www.caracol-am.com/resources/case-studies/engineering-next-generation-marine-stern-structures'},
+    {t:'Client Talks with Ferretti Group — LFAM for custom luxury yachts', u:'https://www.caracol-am.com/resources/case-studies/client-talks-ferretti-group-robotic-lfam-custom-luxury-yachts'},
+    {t:'Sangiorgio Marine redefines yacht superstructures production with LFAM', u:'https://www.caracol-am.com/resources/case-studies/sangiorgio-marine-yacht-superstructures-lfam'},
+    {t:'The first functional monolithic catamaran — V2 Group', u:'https://www.caracol-am.com/resources/case-studies/first-functional-monolithic-catamaran-v2-group'},
+    {t:'Alstom redefines production of simulator driver desks with LFAM', u:'https://www.caracol-am.com/resources/case-studies/alstom-simulator-driver-desks-lfam'},
+    {t:'Van Venrooy and Caracol 3D print end-parts for automotive custom vehicles', u:'https://www.caracol-am.com/resources/case-studies/van-venrooy-caracol-3d-print-end-parts-automotive-custom-vehicles'},
+  ]
+});
+
+/* ---- 6. ENERGY & INDUSTRIAL ---- */
+sectorSet({
+  tag:'ENERGY & INDUSTRIAL',
+  cover:{seg:'Sector 6 / 6', name:'Energy & Industrial', sub:SUBS.energy,
+    lede:'Two distinct macro-segments — Energy (nuclear, oil & gas, renewables) and Industrial (machinery, agriculture, baths & basins) — each requiring a tailored commercial approach. The largest sector in the pipeline (25%).'},
+  marketHeadline:'Energy: <span class="accent">$2.27T</span> · Industrial: <span class="accent2">~$760B</span>',
+  marketCards:[{n:'$2.27T→$4.87T',l:'Global energy market 2025→2035, CAGR 7.93%'},{n:'~$104B',l:'Wind energy 2025 → $226B by 2033, CAGR 10.15% — the fastest growing'},{n:'~$760B',l:'Industrial machinery market 2025 → $1.5–1.6T by 2033'},{n:'~$1.85T',l:'Mining, the largest industrial sub-segment'}],
+  marketLede:'Energy storage (~$55B, CAGR 16.8%) and chemicals (~$640B, CAGR 5.2%) round out the sub-segments most relevant to Caracol\'s polymer process. Agriculture (~$185B) and sanitaryware/baths (~$12B) are proven niches with clients like American Bath Group.',
+  geoHeadline:'APAC at 50%, Europe and North America together <span class="accent">40%</span>',
+  geoRegions:[
+    {name:'APAC', pct:50, note:'Dominant — China & India renewables + industrial expansion'},
+    {name:'North America', pct:20, note:'Strong — oil & gas, wind, industrial machinery'},
+    {name:'Europe', pct:18, note:'REPowerEU + decarbonisation targets driving growth', highlight:true},
+    {name:'Rest of World', pct:12, note:'Middle East oil & gas, Latin America mining'},
+  ],
+  geoLede:'Asia Pacific dominates with ~50%, driven by China and India\'s renewable energy investments and rapid industrial expansion. Europe (18%) and North America (20%) are Caracol\'s strongest commercial territories, supported by REPowerEU incentives and decarbonization targets.',
+  trendHeadline:'Energy transition & <span class="accent">digitization</span> reshape demand',
+  trendCards:[
+    {n:'Shift',l:'From fossil fuels to renewables (solar, wind, hydro) — green hydrogen, battery storage, microgrids growing'},
+    {n:'IoT',l:'IoT-enabled industrial equipment and energy monitoring — predictive maintenance and AI-driven optimization'},
+    {n:'Digital Twins',l:'Digital twin adoption for industrial asset management and energy efficiency services'},
+    {n:'Retrofits',l:'Upgrades to reduce operational costs and carbon footprint — direct AM application for spare parts'},
+    {n:'On-site',l:'Rapid on-site production of replacement parts with no minimum order quantities — bypassing global supply chains'},
+    {n:'Hybrid AM',l:'Additive manufacturing and modular solutions for energy equipment on the rise'},
+    {n:'ESG',l:'Governments driving sustainability targets — incentives for low-carbon energy production and industrial decarbonization'},
+    {n:'R&D',l:'Increased cross-sector funding for advanced materials, energy storage, smart grids and manufacturing innovation'},
+  ],
+  custHeadline:'Industrial Machinery dominates (92% revenue)',
+  custRows:[
+    {name:'Industrial Machinery', clients:78, revenue:92},
+    {name:'Renewable',            clients:11, revenue:2},
+    {name:'Nuclear',              clients:1,  revenue:5},
+    {name:'Oil & Gas',            clients:5,  revenue:null},
+    {name:'Baths & Tool makers',  clients:3,  revenue:null},
+    {name:'Agriculture & Mining', clients:2,  revenue:1},
+  ],
+  custLede:'Industrial Machinery dominates both by client count (78%) and revenue (92%). Nuclear punches above its weight: 1% of clients but 5% of revenue, very high value per client. Renewables show the sharpest gap: 11% of clients but only 2% of revenue.',
+  subKey:'energy',
+  maturityCards:[
+    {dot:'yellow',name:'Nuclear',text:'Very high value per client but extremely strict qualification (NRC, IAEA). Polymer applications for non-structural components are more accessible.',
+      needs:['Non-metallic corrosion-resistant components for containment & cooling systems','Custom protective housings for harsh radiation environments']},
+    {dot:'yellow',name:'Renewable',text:'Wind blade tooling is the most proven application — Deremco is the direct proof point. 11% of clients but only 2% of revenue signals relationships not yet converted.',
+      needs:['Wind blade molds and composite lamination tools','Custom jigs & fixtures for turbine assembly']},
+    {dot:'yellow',name:'Oil & Gas',text:'Growing interest for on-site and remote production to reduce downtime and logistics costs. LFAM awareness still limited among procurement teams.',
+      needs:['Large-format corrosion-resistant components for pipelines','On-demand spare parts for remote and isolated facilities']},
+    {dot:'green',name:'Industrial Machinery',text:'Most AM-literate industrial sub-segment — tooling and spare parts are well-established AM applications. Jome Valve, Screw and Borghi are direct proof points.',
+      needs:['Tooling and fixtures for injection molding and die casting','On-demand spare parts for legacy machinery']},
+    {dot:'yellow',name:'Baths & Tool makers',text:'Direct traction demonstrated — American Bath Group confirms LFAM viability, large-format molds with clear ROI.',
+      needs:['Large-format molds for sanitaryware production','Custom architectural bathroom fixtures and surfaces']},
+    {dot:'green',name:'Agriculture & Mining',text:'Modernization underway but AM adoption still niche, growing interest in autonomous equipment and custom parts for remote operations.',
+      needs:['Large custom components for autonomous and precision machinery','On-demand replacement parts for remote mining sites']},
+  ],
+  dmItems:[
+    {sub:'Nuclear', roles:'Plant Director · Chief Nuclear Officer · Safety & Compliance Manager', ch:'WNA Symposium, IAEA events · technical publications on non-metallic materials for nuclear environments'},
+    {sub:'Renewable', roles:'Head of Engineering · Project Manager · R&D Manager', ch:'WindEurope, AWEA Windpower · direct outreach to Vestas, Siemens Gamesa, GE · case studies on wind blade tooling (Deremco)'},
+    {sub:'Oil & Gas', roles:'CTO · Head of Engineering · Plant Manager', ch:'ONS, OTC, Adipec, Gastech · industry press (Oil & Gas Journal, Upstream)'},
+    {sub:'Industrial Machinery / Baths / Agriculture', roles:'CTO/Technical Director · Head of Manufacturing · Procurement Manager', ch:'Hannover Messe, MECSPE, EMO · Cersaie, Salone del Mobile, ISH · Agritechnica, MINExpo'},
+  ],
+  s:'LFAM for large industrial components · hybrid manufacturing capability (Additive + CNC finishing) · flexible production for custom and low-volume parts · WAAM capability for metal industrial components',
+  o:'Energy transition driving demand for new infrastructure and equipment · growth of renewable energy systems (wind, solar, hydrogen) · EU Industrial Decarbonization policy incentives',
+  t:'Strong competition from established industrial equipment manufacturers · slow technology adoption in conservative heavy industry · purchasing framework agreements exclude new suppliers',
+  w:'High initial investment compared to traditional manufacturing · limited installed base compared to large industrial equipment manufacturers · production speed not optimized for high-volume production',
+  competitors:[
+    {name:'Meltio / EWI', str:['Strong metal AM technology (wire-laser DED)','Compact systems easily integrated with CNC/robots','Strong adoption in oil & gas and heavy industry'], weak:['Limited capability for very large components','Narrower scope for large industrial structures','Less flexibility for complex geometries vs robotic LFAM']},
+    {name:'Wire Arc Additive (MX3D)', str:['Excellent for large metal structures and heavy components','High deposition rates','Advanced robotic WAAM expertise'], weak:['Requires extensive post-processing','Surface quality limitations','Less hybrid manufacturing integration']},
+    {name:'RAMLAB / Gefertec', str:['Strong specialization in maritime, offshore and energy','Expertise in certified metal WAAM parts','Strong industry partnerships (shipbuilding, oil & gas)'], weak:['Narrow sector focus','More R&D and project-driven than scalable platform','Limited production flexibility']},
+  ],
+  stratHeadline:'Lead with spare parts and corrosion resistance',
+  stratItems:[
+    {h:'Lead with spare parts', t:'The fastest entry point in both energy and industrial — no certification barrier, immediate ROI, solving a real and costly problem.'},
+    {h:'Lead with corrosion resistance', t:'Caracol\'s polymer portfolio is a direct answer to the biggest pain point in energy infrastructure — the differentiator vs metal-focused competitors.'},
+    {h:'Own wind energy tooling', t:'Wind blade molds and composite tooling are a proven application (Deremco) with a clear cost and lead time advantage. CAGR 10.15% makes it the fastest-growing Energy sub-segment.'},
+    {h:'Consolidate Industrial Machinery and Baths', t:'Most AM-literate sub-segments with proven clients already in portfolio — Jome Valve, Borghi, American Bath Group.'},
+    {h:'Build the ESG narrative', t:'EU Industrial Decarbonization, recycled resins, on-site production reducing logistics waste — Caracol has a sustainability story competitors don\'t have.'},
+  ],
+  ampActions:'Business case · in-depth scientific report for publication',
+  mktActions:'Market research — expand knowledge of sector and competitors · digital campaign promoting applications and whitepaper · content with strong client case studies',
+  salesActions:'Keep CRM clean and segmented · strategic partner distributors · Apollo for key decision maker lists and ad hoc industry messaging',
+  caseStudies:[
+    {t:'Multi-Material Neck Flange for Oil & Gas with Vipra AM', u:'https://www.caracol-am.com/resources/case-studies/multi-material-neck-flange-oil-gas-vipra-am'},
+    {t:'3D printing piping for the energy industry', u:'https://www.caracol-am.com/resources/case-studies/3d-printing-piping-energy-industry'},
+    {t:'Wind Blades\' Lamination Tooling', u:'https://www.caracol-am.com/resources/case-studies/wind-blades-lamination-tooling'},
+    {t:'JOME Engineering — metal additive sampling valves with Vipra AM', u:'https://www.caracol-am.com/resources/case-studies/jome-engineering-metal-additive-sampling-valves-vipra-am'},
+    {t:'Custom Stainless Steel Conveyor Screws for Industrial Machinery', u:'https://www.caracol-am.com/resources/case-studies/custom-conveyor-screw-industrial-machinery'},
+    {t:'Shaping the manufacturing of industrial tooling with LFAM', u:'https://www.caracol-am.com/resources/case-studies/shaping-manufacturing-industrial-tooling-large-format-3d-printing'},
+    {t:'Vipra AM in Marine Propeller Manufacturing', u:'https://www.caracol-am.com/resources/case-studies/vipra-am-marine-propeller-manufacturing'},
+  ]
+});
+
+/* ---------- CONCLUSIONS ---------- */
+push({type:'conclusions', part:1});
+push({type:'conclusions', part:2});
+push({type:'whats-new'});
+push({type:'outro'});
+
+/* ============ RENDER ============ */
+
+function statCardHtml(c){
+  return `<div class="stat-card"><div class="stat-num ${c.c||''}">${c.n}</div><div class="stat-label">${c.l}</div></div>`;
+}
+
+function glowHtml(i){
+  const cyan = 'rgba(34,236,224,.5)', orange='rgba(255,94,0,.45)';
+  const col = i%2===0?cyan:orange;
+  const top = (i*37)%70+'%';
+  const left = (i*53)%80+'%';
+  return `<div class="glow" style="width:420px;height:420px;top:${top};left:${left};background:${col};"></div>`;
+}
+
+let pieUID = 0;
+function renderSlide(s,i){
+  let html = `<div class="grain"></div>${glowHtml(i)}<div class="slide-inner">`;
+
+  if(s.type==='cover'){
+    html = `<div class="grain"></div>
+      <div class="glow" style="width:560px;height:560px;top:-10%;right:-10%;background:rgba(34,236,224,.35);"></div>
+      <div class="glow" style="width:460px;height:460px;bottom:-15%;left:-5%;background:rgba(255,94,0,.25);"></div>
+      <div class="slide-inner" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:100%;">
+        <div class="cover-logo" style="letter-spacing:.3em;margin-bottom:18px;">CARACOL</div>
+        <h1 class="headline">Market Segments <span class="accent">&amp;</span> Targets</h1>
+        <div class="lede" style="margin-top:20px;text-align:center;">Marketing Dept · 2026</div>
+      </div>`;
+    return html;
+  }
+
+  if(s.type==='agenda'){
+    const items=[['Creative Industries','Architecture, design, art, entertainment'],['Service Bureau','3D Printing, CNC, composites, roto molding'],['Edu, Research & Grants','Research, education, funding'],['Aerospace & Defense','Air, land, sea, space'],['Transportation','Automotive, motorsport, marine, railway'],['Energy & Industrial','Energy and heavy industry']];
+    html += `<div class="kicker">06 · Agenda</div><h1 class="headline" style="font-size:clamp(28px,4vw,54px);">Six sectors in <span class="accent">deep-dive</span></h1>
+      <div class="card-grid" style="margin-top:20px;">`+
+      items.map((it,idx)=>`<div class="card" style="padding:14px 16px;"><div class="num" style="font-size:10px;margin-bottom:4px;">0${idx+1}</div><h4 style="font-size:14px;margin-bottom:4px;">${it[0]}</h4><p style="font-size:11.5px;">${it[1]}</p></div>`).join('')+
+      `</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='geo-split'){
+    const maxPct = Math.max(...s.regions.map(r=>r.pct));
+    const bars = s.regions.map(r=>{
+      const w = (r.pct/maxPct*100).toFixed(1);
+      const col = r.highlight ? 'var(--cyan)' : 'rgba(255,255,255,.35)';
+      const pctCol = r.highlight ? 'var(--cyan)' : 'var(--ink)';
+      return `<div class="geo-row">
+        <div class="geo-row-head">
+          <span class="geo-row-name">${r.name}</span>
+          <span class="geo-row-pct" style="color:${pctCol};">${r.pct}%</span>
+        </div>
+        <div class="geo-track"><div class="geo-fill" style="--bar-w:${w}%;background:${col};"></div></div>
+        <div class="geo-note">${r.note}</div>
+      </div>`;
+    }).join('');
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="geo-wrap">
+        <div class="geo-bars">${bars}</div>
+        <div class="geo-comment">${s.lede}</div>
+      </div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='text'){
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1><p class="lede">${s.lede}</p>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='insight-full'){
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="insight" style="max-width:820px;font-size:15px;margin-top:30px;">${s.lede}</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='stats'){
+    const n = s.cards.length;
+    const cols = n <= 2 ? n : n === 3 ? 3 : n === 4 ? 4 : n <= 6 ? 3 : 4;
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>`;
+    if(s.lede) html += `<p class="lede">${s.lede}</p>`;
+    html += `<div class="stat-grid" style="grid-template-columns:repeat(${cols},1fr);">${s.cards.map(statCardHtml).join('')}</div>`;
+    if(s.sources) html += `<div style="margin-top:18px;font-family:var(--mono);font-size:10px;color:var(--ink-faint);">${s.sources}</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='leads-vs-customers'){
+    const maxV = Math.max(...s.rows.flatMap(r=>[r.leads, r.customers]));
+    const rows = s.rows.map(r=>{
+      const lw = (r.leads/maxV*100).toFixed(1);
+      const cw = (r.customers/maxV*100).toFixed(1);
+      return `<div class="lvc-tr">
+        <div class="lvc-lbl">${r.label}</div>
+        <div class="lvc-bar-cell">
+          <div class="lvc-bar-track"><div class="lvc-bar-fill" style="--bar-w:${lw}%;background:var(--cyan);"></div></div>
+          <span class="lvc-pct" style="color:var(--cyan);">${r.leads}%</span>
+        </div>
+        <div class="lvc-bar-cell">
+          <div class="lvc-bar-track"><div class="lvc-bar-fill" style="--bar-w:${cw}%;background:var(--orange);"></div></div>
+          <span class="lvc-pct" style="color:var(--orange);">${r.customers}%</span>
+        </div>
+      </div>`;
+    }).join('');
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="lvc-wrap">
+        <div class="lvc-totals">
+          <div class="lvc-total-block"><div class="big" style="color:var(--cyan);">${s.n_leads}</div><div class="sub">Total Leads</div></div>
+          <div class="lvc-total-block"><div class="big" style="color:var(--orange);">${s.n_customers}</div><div class="sub">Total Customers</div></div>
+        </div>
+        <div class="lvc-legend">
+          <div class="lvc-leg-item"><div class="lvc-swatch" style="background:var(--cyan);"></div>Leads %</div>
+          <div class="lvc-leg-item"><div class="lvc-swatch" style="background:var(--orange);"></div>Customers %</div>
+        </div>
+        <div class="lvc-table">${rows}</div>
+        <div class="lvc-insight">
+          <p><b>Transportation</b> generates 20% of leads but only 13% of customers — interest is running ahead of conversion, likely reflecting longer automotive/marine sales cycles.<br><br>
+          <b>Service Bureau</b> shows the opposite: 7% of leads but 17% of customers — far above-average conversion rate, confirming this is Caracol's most commercially mature sector.<br><br>
+          <b>Energy & Industrial</b> is the largest lead source (25%) with a client share (23%) that closely mirrors it — solid pipeline health with no major conversion gap.</p>
+        </div>
+      </div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='crm-cards'){
+    const luminance = hex=>{ const c=hex.replace('#',''); const r=parseInt(c.substr(0,2),16),g=parseInt(c.substr(2,2),16),b=parseInt(c.substr(4,2),16); return (0.299*r+0.587*g+0.114*b); };
+    const cardHtml = col => {
+      const textCol = luminance(col.color) > 165 ? '#08090b' : '#fff';
+      const body = col.items.length ? col.items.map(it=>`<div class="crmc-sub">${it}</div>`).join('') : `<div class="crmc-sub empty">No sub-segments</div>`;
+      return `<div class="crmc-card" onclick="this.classList.toggle('open')">
+          <div class="crmc-head" style="background:${col.color};color:${textCol};"><span>${col.label}</span><span class="crmc-chev">＋</span></div>
+          <div class="crmc-body"><div class="crmc-body-inner">${body}</div></div>
+        </div>`;
+    };
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="crm-col-label" style="margin-top:24px;">${s.oldLabel}</div>
+      <div class="crmc-grid">${s.oldCols.map(cardHtml).join('')}</div>
+      <div class="crm-col-label" style="margin-top:18px;">${s.newLabel}</div>
+      <div class="crmc-grid">${s.newCols.map(cardHtml).join('')}</div>
+      <div class="crm-scroll-hint">Tap any segment to expand its sub-segments</div>`;
+    html+='</div>'; return html;
+  }
+
+  function buildPieSVG(data, size, legendMode){
+    const id = 'pie'+(pieUID++);
+    const cx=size/2, cy=size/2;
+    const R=size*0.40, r=size*0.23;
+    const toRad = deg=>(deg-90)*Math.PI/180;
+    let acc=0; const total=data.reduce((s,d)=>s+d.v,0);
+    let paths='';
+    data.forEach((d,i)=>{
+      const s0=(acc/total)*360; acc+=d.v; const s1=(acc/total)*360;
+      const mid=(s0+s1)/2;
+      const a0=toRad(s0), a1=toRad(s1), am=toRad(mid);
+      const x1=cx+R*Math.cos(a0), y1=cy+R*Math.sin(a0);
+      const x2=cx+R*Math.cos(a1), y2=cy+R*Math.sin(a1);
+      const x3=cx+r*Math.cos(a1), y3=cy+r*Math.sin(a1);
+      const x4=cx+r*Math.cos(a0), y4=cy+r*Math.sin(a0);
+      const la=(s1-s0)>180?1:0;
+      const path=`M${x1.toFixed(2)} ${y1.toFixed(2)} A${R} ${R} 0 ${la} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L${x3.toFixed(2)} ${y3.toFixed(2)} A${r} ${r} 0 ${la} 0 ${x4.toFixed(2)} ${y4.toFixed(2)}Z`;
+      const ox=(Math.cos(am)*10).toFixed(2), oy=(Math.sin(am)*10).toFixed(2);
+      const safeLabel = d.l.replace(/'/g,'&#39;').replace(/"/g,'&quot;');
+      paths+=`<path d="${path}" fill="${d.c}" opacity="0.85" style="cursor:pointer;transition:transform .22s ease,opacity .22s;"
+        onmouseenter="this.style.transform='translate(${ox}px,${oy}px)';this.style.opacity='1';pieHover('${id}',${d.v},'${safeLabel}','${d.c}',${cx},${size});"
+        onmouseleave="this.style.transform='';this.style.opacity='0.85';pieHoverOut('${id}');"
+      />`;
+      if(!legendMode){
+        // radial labels only for single large pie
+        const lR=R*1.32, lx=(cx+lR*Math.cos(am)).toFixed(1), ly=(cy+lR*Math.sin(am)).toFixed(1);
+        const anchor=Math.cos(am)<-0.1?'end':Math.cos(am)>0.1?'start':'middle';
+        paths+=`<text x="${lx}" y="${ly}" text-anchor="${anchor}" dominant-baseline="middle" fill="${d.c}" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="${size*.065}" style="pointer-events:none;">${d.v}%</text>`;
+        paths+=`<text x="${lx}" y="${(parseFloat(ly)+size*.072).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle" fill="#9aa0a8" font-family="IBM Plex Sans,sans-serif" font-size="${size*.044}" style="pointer-events:none;">${d.l}</text>`;
+      }
+    });
+    const svg = `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" style="width:${size}px;height:${size}px;overflow:visible;flex-shrink:0;">
+      ${paths}
+      <text id="${id}-pct" x="${cx}" y="${cy-size*.02}" text-anchor="middle" dominant-baseline="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="${size*.13}" style="pointer-events:none;transition:opacity .2s;"></text>
+      <text id="${id}-lbl" x="${cx}" y="${cy+size*.11}" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Sans,sans-serif" font-size="${size*.058}" fill="#9aa0a8" style="pointer-events:none;transition:opacity .2s;"></text>
+    </svg>`;
+    if(!legendMode) return `<div style="width:${size}px;height:${size}px;margin:0 auto;">${svg}</div>`;
+    // legend mode: chart + legend side by side, NO % in legend (% shown on hover)
+    const legend = data.map(d=>`
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+        <span style="width:10px;height:10px;border-radius:2px;background:${d.c};flex-shrink:0;"></span>
+        <span style="color:#9aa0a8;flex:1;">${d.l}</span>
+      </div>`).join('');
+    return `<div style="display:flex;align-items:center;gap:22px;">
+      ${svg}
+      <div style="display:flex;flex-direction:column;gap:8px;flex:1;">${legend}</div>
+    </div>`;
+  }
+
+  if(s.type==='piechart'){
+    const sz=300;
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div style="margin:24px auto 0;">${buildPieSVG(s.data,sz,false)}</div>`;
+    if(s.lede) html += `<p class="lede" style="margin-top:40px;max-width:760px;">${s.lede}</p>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='piechart-dual'){
+    const sz=200;
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="pie-dual-wrap" style="margin-top:22px;max-width:1100px;">
+        <div class="pie-dual-col" style="align-items:flex-start;">
+          ${buildPieSVG(s.left.data,sz,true)}
+          <div class="pie-dual-title" style="margin-top:14px;margin-left:0;">${s.left.title}</div>
+        </div>
+        <div class="pie-dual-col" style="align-items:flex-start;">
+          ${buildPieSVG(s.right.data,sz,true)}
+          <div class="pie-dual-title" style="margin-top:14px;margin-left:0;">${s.right.title}</div>
+        </div>
+      </div>`;
+    if(s.lede) html += `<p class="lede" style="margin-top:14px;max-width:820px;">${s.lede}</p>`;
+    html+='</div>'; return html;
+  }
+
+
+  if(s.type==='cols2'){
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="cols">
+        <div><div class="kicker muted" style="margin-top:24px;">${s.left.h}</div><ul class="bullets">${s.left.items.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+        <div><div class="kicker" style="margin-top:24px;">${s.right.h}</div><ul class="bullets">${s.right.items.map(t=>`<li><b></b>${t}</li>`).join('')}</ul></div>
+      </div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='index'){
+    const sections=[
+      {label:'Overview', sub:'CRM · Lead & Customer data · Key Insights', section:'overview'},
+      {label:'Creative Industries', sub:'Architecture · Design · Art · Entertainment', section:'Creative Industries'},
+      {label:'Service Bureau', sub:'3D Printing · CNC · Composites', section:'Service Bureau'},
+      {label:'Edu, Research & Grants', sub:'Research · Education · Funding', section:'Education & Research'},
+      {label:'Aerospace & Defense', sub:'Air · Land · Sea · Space', section:'Aerospace & Defense'},
+      {label:'Transportation', sub:'Automotive · Marine · Railway · Motorsport', section:'Transportation'},
+      {label:'Energy & Industrial', sub:'Energy · Industrial Machinery', section:'Energy & Industrial'},
+      {label:'Key Findings', sub:'Conclusions · Tactical Recommendations', section:'findings'},
+    ];
+    const cards = sections.map((s,i)=>`
+      <button class="nav-card" onclick="navTo('${s.section}')">
+        <span class="nav-num">0${i+1}</span>
+        <span class="nav-label">${s.label}</span>
+        <span class="nav-sub">${s.sub}</span>
+        <span class="nav-arr">→</span>
+      </button>`).join('');
+    html += `<div class="kicker">Index</div>
+      <h1 class="headline" style="font-size:clamp(24px,3.5vw,46px);">Navigate the <span class="accent">presentation</span></h1>
+      <div class="nav-grid" style="margin-top:22px;">${cards}</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='sector-cover'){
+    const idx = s.seg.match(/(\d)/)?.[1] || '1';
+    html += `
+      <div class="sc-bg-num">${idx}</div>
+      <div class="sc-top">
+        <div class="sc-seg-label">${s.seg}</div>
+        <h1 class="headline" style="margin-top:10px;max-width:820px;">${s.name}</h1>
+        <p class="sc-lede">${s.lede}</p>
+      </div>
+      <div class="sc-subs">
+        ${s.sub.map((x,i)=>`
+          <div class="sc-sub-card">
+            <span class="sc-sub-i">0${i+1}</span>
+            <span class="sc-sub-name">${x}</span>
+          </div>`).join('')}
+      </div>
+    `;
+    html+='</div>';
+    // inject data-section for nav
+    return html.replace('<div class="slide', `<div data-section="${s.name}" class="slide`);
+  }
+
+  if(s.type==='subseg-bars'){
+    const maxV = Math.max(...s.rows.flatMap(r=>[r.clients||0, r.revenue||0]));
+    const bars = s.rows.filter(r=>r.clients||r.revenue).map(r=>{
+      const cw = r.clients ? (r.clients/maxV*100).toFixed(1) : 0;
+      const rw = r.revenue ? (r.revenue/maxV*100).toFixed(1) : 0;
+      return `<div class="ssb-row">
+        <div class="ssb-head">
+          <span class="ssb-name">${r.name}</span>
+          <span class="ssb-vals">
+            ${r.clients ? `<span class="ssb-c">${r.clients}% #</span>` : ''}
+            ${r.revenue ? `<span class="ssb-r">${r.revenue}% €</span>` : ''}
+          </span>
+        </div>
+        <div class="ssb-tracks">
+          ${r.clients ? `<div class="ssb-track"><div class="ssb-fill" style="--bar-w:${cw}%;background:var(--cyan);"></div></div>` : ''}
+          ${r.revenue ? `<div class="ssb-track"><div class="ssb-fill" style="--bar-w:${rw}%;background:var(--orange);"></div></div>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="ssb-wrap">
+        <div>
+          <div class="ssb-legend">
+            <div class="ssb-leg"><div class="ssb-dot" style="background:var(--cyan);"></div>Client count %</div>
+            <div class="ssb-leg"><div class="ssb-dot" style="background:var(--orange);"></div>Revenue %</div>
+          </div>
+          <div class="ssb-chart">${bars}</div>
+        </div>
+        <div class="ssb-comment">${s.lede}</div>
+      </div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='maturity'){
+    const matLabel = d => d==='green'?'Active':d==='yellow'?'Emerging':'Early stage';
+    const n = s.cards.length;
+    const cols = n <= 4 ? 2 : 3;
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="card-grid" style="margin-top:14px;grid-template-columns:repeat(${cols},1fr);">${s.cards.map(c=>`<div class="card" style="padding:10px 12px 12px;">
+        <div class="maturity-label" style="margin-bottom:4px;"><span class="dot ${c.dot}"></span>${matLabel(c.dot)}</div>
+        <h4 style="font-size:12px;margin-top:2px;margin-bottom:0;">${c.name}</h4>
+        ${c.needs ? `<div class="mat-needs">${c.needs.map(n=>`<div class="mat-need">${n}</div>`).join('')}</div>` : ''}
+      </div>`).join('')}</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='dm'){
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="card-grid" style="margin-top:14px;">${s.items.map(it=>`<div class="card" style="padding:8px 10px 10px;">
+        <h4 style="font-size:10.5px;margin-bottom:4px;margin-top:0;">${it.sub}</h4>
+        <p style="font-size:9.5px;line-height:1.35;"><b style="color:var(--ink);font-size:8px;text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono);">DM</b><br>${it.roles.split(' · ').join('<br>')}</p>
+        <p style="font-size:9.5px;line-height:1.35;margin-top:5px;border-top:1px solid var(--line);padding-top:5px;"><b style="color:var(--ink);font-size:8px;text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono);">Channels</b><br>${it.ch.split(' · ').join('<br>')}</p>
+      </div>`).join('')}</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='swot'){
+    const toBullets = str => str.split(' · ').map(b=>`<li>${b.trim()}</li>`).join('');
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">Caracol's <span class="accent">Overall Positioning</span></h1>
+      <div class="swot2">
+        <div class="swot2-cell s">
+          <div class="swot2-head"><span class="swot2-icon">S</span>Strengths</div>
+          <ul class="swot2-list">${toBullets(s.s)}</ul>
+        </div>
+        <div class="swot2-cell o">
+          <div class="swot2-head"><span class="swot2-icon">O</span>Opportunities</div>
+          <ul class="swot2-list">${toBullets(s.o)}</ul>
+        </div>
+        <div class="swot2-cell w">
+          <div class="swot2-head"><span class="swot2-icon">W</span>Weaknesses</div>
+          <ul class="swot2-list">${toBullets(s.w)}</ul>
+        </div>
+        <div class="swot2-cell t">
+          <div class="swot2-head"><span class="swot2-icon">T</span>Threats</div>
+          <ul class="swot2-list">${toBullets(s.t)}</ul>
+        </div>
+      </div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='competitors'){
+    const cards = s.competitors.map(c=>`
+      <div class="comp-card">
+        <div class="comp-card-name">${c.name}</div>
+        <div class="comp-card-cols">
+          <div class="comp-card-col">
+            <div class="comp-col-label str">✓ Strengths vs Caracol</div>
+            ${c.str.map(t=>`<div class="comp-item str-item">${t}</div>`).join('')}
+          </div>
+          <div class="comp-card-col">
+            <div class="comp-col-label weak">✗ Weaknesses vs Caracol</div>
+            ${c.weak.map(t=>`<div class="comp-item weak-item">${t}</div>`).join('')}
+          </div>
+        </div>
+      </div>`).join('');
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="comp-cards" style="margin-top:22px;">${cards}</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='strategy'){
+    const cards = s.items.map((it,idx)=>`
+      <div class="strat-card">
+        <div class="strat-num">0${idx+1}</div>
+        <div class="strat-title">${it.h}</div>
+        <div class="strat-body">${it.t}</div>
+      </div>`).join('');
+    html += `<div class="kicker">${s.kicker}</div>
+      <h1 class="headline" style="font-size:clamp(24px,3.2vw,42px);margin-bottom:0;">Winning Strategy</h1>
+      <div class="strat-grid">${cards}</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='actions'){
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="card-grid">
+        <div class="card"><div class="num">AMP + MARKETING</div><h4>Materials &amp; Case Studies</h4><p>${s.amp}</p></div>
+        <div class="card"><div class="num">MARKETING</div><h4>Visibility &amp; Content</h4><p>${s.marketing}</p></div>
+        <div class="card"><div class="num">SALES</div><h4>Pipeline &amp; Outreach</h4><p>${s.sales}</p></div>
+      </div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='links'){
+    const cards = s.items.map((it,idx)=>`
+      <a class="cs-card" href="${it.u}" target="_blank" rel="noopener">
+        <span class="cs-num">0${idx+1}</span>
+        <span class="cs-title">${it.t}</span>
+        <span class="cs-arrow">↗</span>
+      </a>`).join('');
+    html += `<div class="kicker">${s.kicker}</div><h1 class="headline">${s.headline}</h1>
+      <div class="cs-grid" style="margin-top:20px;">${cards}</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='conclusions'){
+    const all=[
+      {k:'Transportation and Renewables: strong interest, revenue yet to follow',a:'Improve lead-to-contract conversion with ROI-focused sales materials and targeted follow-up.'},
+      {k:'Marine and Industrial Machinery are Caracol\'s most commercially mature sub-segments',a:'Publish case studies and expand within existing networks — use Ferretti, San Giorgio, Jome Valve, Borghi as proof points.'},
+      {k:'72% of addressable markets sit outside Europe',a:'Prioritize APAC and North America entry, starting with Marine, Creative Industries and Motorsport.'},
+      {k:'A&D and Energy are high-value but require a long qualification strategy',a:'Build the case library — every project must be published. Tooling and polymer applications are the fastest path to qualification.'},
+      {k:'Service Bureau and Education drive revenue and ecosystem development',a:'Use as multipliers for adoption — invest in training programs, co-publications and partner case studies.'},
+    ];
+    const items = s.part===1 ? all.slice(0,3) : all.slice(3);
+    const offset = s.part===1 ? 0 : 3;
+    const label = s.part===1 ? 'Key Findings <span class="accent">1/2</span>' : 'Key Findings <span class="accent">2/2</span>';
+    html += `<div class="kicker">${s.part===1?'Key Findings':'Key Findings continued'}</div>
+      <h1 class="headline">${label}</h1>
+      <div class="concl-grid" style="margin-top:28px;">${items.map((it,idx)=>`
+        <div class="concl-card">
+          <div class="concl-num">0${offset+idx+1}</div>
+          <div class="concl-body">
+            <h4>${it.k}</h4>
+            <p>${it.a}</p>
+          </div>
+        </div>`).join('')}</div>`;
+    html+='</div>';
+    if(s.part===1) return html.replace('<div class="slide', '<div data-section="findings" class="slide');
+    return html;
+  }
+
+  if(s.type==='key-insights'){
+    const items=[
+      {n:'01',h:'Service Bureau: high value, slowing pipeline',t:'17% of clients generate 28% of revenue — deal sizes roughly double the average. Yet new leads are only 7% of the pipeline, the sharpest drop across all segments. Proactive outreach is needed to prevent pipeline drought.'},
+      {n:'02',h:'Transportation: biggest lead-to-revenue gap',t:'20% of leads but only 5% of revenue — the widest gap in the portfolio. Either the sales cycle is longer than expected, or there is a conversion bottleneck worth investigating with Sales.'},
+      {n:'03',h:'Motorsport as fastest entry point to Automotive',t:'Motorsport is now explicitly recommended as the quickest door into Automotive and Marine: no AVL qualification required, shorter decision cycles. Duqueine and Motodromo are the proof points to activate in outreach.'},
+      {n:'04',h:'New competitors entering Aerospace & Defense',t:'Thermwood and AMLAB (US, well-funded) are actively moving into Europe on A&D — previously absent from the competitive landscape. Worth adding to ongoing monitoring immediately.'},
+    ];
+    html += `<div class="kicker">Key Insights</div>
+      <h1 class="headline">Market Segmentation: <span class="accent">Key Insights</span></h1>
+      <div class="concl-grid" style="margin-top:22px;">${items.map(it=>`
+        <div class="concl-card">
+          <div class="concl-num">#${it.n}</div>
+          <div class="concl-body"><h4>${it.h}</h4><p>${it.t}</p></div>
+        </div>`).join('')}</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='whats-new'){
+    const items=[
+      {cat:'Competitive',col:'#ff5c5c',h:'New competitors: Thermwood & AMLAB',t:'Both US-based and well-funded, now actively targeting Europe on Aerospace & Defense. Add to competitive monitoring immediately.'},
+      {cat:'Prospect List',col:'#ffcf3f',h:'Battery sector: Italvolt → Northvolt, ACC, FAAM',t:'Italvolt (2025 reference) no longer active. Update prospect lists with Northvolt, ACC and FAAM as the current Battery Plant targets.'},
+      {cat:'Tactics — Transportation',col:'#22ece0',h:'Motorsport as entry point to Automotive & Marine',t:'Now explicitly recommended: no AVL qualification, shorter cycles. Use Duqueine and Motodromo as proof points in outreach — new tactical call not in 2025 version.'},
+      {cat:'Tactics — Transportation',col:'#22ece0',h:'Railways: legacy parts as entry tactic',t:'Reproducing obsolete components from digital files bypasses AVL qualification requirements. Alstom is the proof point. New shortcut not previously documented.'},
+      {cat:'Content — Energy',col:'#ff5e00',h:'Wind Energy: now top-priority sub-segment',t:'Fastest-growing Energy sub-segment (CAGR 10.15%), with proven application (blade moulds, Deremco project). Prioritise case studies and content here.'},
+      {cat:'Content — Creative',col:'#3fe07a',h:'Shift content weight: Construction > Furniture',t:'Architecture & Construction = 55% of Creative revenue despite smaller client share. Design & Furniture has more clients (36%) but only 17% of revenue. Adjust case study focus accordingly.'},
+    ];
+    html += `<div class="kicker">Tactical Recommendations</div>
+      <h1 class="headline"><span class="accent">Tactical</span> Recommendations</h1>
+      <div class="wn-grid">${items.map(it=>`
+        <div class="wn-card">
+          <div class="wn-cat" style="color:${it.col};">${it.cat}</div>
+          <h4 class="wn-title">${it.h}</h4>
+          <p class="wn-body">${it.t}</p>
+        </div>`).join('')}</div>`;
+    html+='</div>'; return html;
+  }
+
+  if(s.type==='outro'){
+    html = `<div class="grain"></div>
+      <div class="glow" style="width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(34,236,224,.18);"></div>
+      <div class="glow" style="width:400px;height:400px;bottom:-10%;right:-5%;background:rgba(255,94,0,.15);"></div>
+      <div class="slide-inner" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:100%;">
+        <div class="kicker" style="margin-bottom:24px;">Marketing Dept · 2026</div>
+        <div style="font-family:var(--disp);font-weight:700;font-size:clamp(52px,9vw,110px);line-height:.95;letter-spacing:-.02em;color:var(--ink);">Thank<br>you.</div>
+        <div style="margin-top:32px;font-size:14px;color:var(--ink-dim);font-family:var(--body);line-height:1.7;">
+          Questions? Contact the Marketing team.<br>
+          <span style="color:var(--ink-faint);font-family:var(--mono);font-size:12px;">Caracol AM · Confidential</span>
+        </div>
+        <div style="margin-top:40px;font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:.2em;color:var(--cyan);">CARACOL</div>
+      </div>`;
+    return html;
+  }
+
+  html+='</div>'; return html;
+}
+
+const scroller = document.getElementById('scroller');
+slides.forEach((s,i)=>{
+  const el = document.createElement('div');
+  el.className = 'slide'+(i%2===1?' alt':'');
+  el.innerHTML = renderSlide(s,i);
+  scroller.appendChild(el);
+});
+
+document.getElementById('ctotal').textContent = String(slides.length).padStart(2,'0');
+
+const els = Array.from(document.querySelectorAll('.slide'));
+function updateChrome(){
+  const idx = Math.round(scroller.scrollTop/window.innerHeight);
+  const clamped = Math.max(0,Math.min(idx,els.length-1));
+  document.getElementById('progress-bar').style.width = ((clamped+1)/els.length*100)+'%';
+  document.getElementById('cnum').textContent = String(clamped+1).padStart(2,'0');
+}
+scroller.addEventListener('scroll', ()=>{ requestAnimationFrame(updateChrome); }, {passive:true});
+updateChrome();
+
+document.getElementById('downbtn').onclick = ()=>{ scroller.scrollBy({top:window.innerHeight,behavior:'smooth'}); };
+document.getElementById('upbtn').onclick = ()=>{ scroller.scrollBy({top:-window.innerHeight,behavior:'smooth'}); };
+
+// mark overview and findings sections
+els[1].dataset.section = 'overview'; // index slide itself is 1, overview starts at 2 (methodology)
+els[2].dataset.section = 'overview';
+
+// mark findings
+const findingsEl = Array.from(els).find(e=>e.textContent.includes('Key Findings 1'));
+if(findingsEl) findingsEl.dataset.section = 'findings';
+
+function navTo(section){
+  if(section==='overview'){
+    scroller.scrollTo({top: 2*window.innerHeight, behavior:'smooth'});
+    return;
+  }
+  const el = document.querySelector(`[data-section="${section}"]`);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+window.navTo = navTo;
+
+window.pieHover = function(id, pct, label, color, cx, size){
+  const pctEl = document.getElementById(id+'-pct');
+  const lblEl = document.getElementById(id+'-lbl');
+  if(pctEl){ pctEl.textContent = pct+'%'; pctEl.setAttribute('fill', color); }
+  if(lblEl){ lblEl.textContent = label; }
+};
+window.pieHoverOut = function(id){
+  const pctEl = document.getElementById(id+'-pct');
+  const lblEl = document.getElementById(id+'-lbl');
+  if(pctEl) pctEl.textContent = '';
+  if(lblEl) lblEl.textContent = '';
+};
+
+/* ── INTERSECTION OBSERVER: animate on slide enter ── */
+const sectorNames = ['Creative Industries','Service Bureau','Education & Research','Aerospace & Defense','Transportation','Energy & Industrial'];
+const crumb = document.createElement('div');
+crumb.id = 'sector-crumb';
+document.getElementById('chrome').appendChild(crumb);
+
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting) return;
+    const slide = entry.target;
+    slide.classList.add('visible');
+
+    // sector breadcrumb
+    const sec = slide.dataset.section;
+    if(sec && sectorNames.includes(sec)){
+      crumb.textContent = sec;
+      crumb.classList.add('show');
+    } else if(slide.classList.contains('slide') && !sec){
+      crumb.classList.remove('show');
+    }
+
+    // animated number counters
+    slide.querySelectorAll('.stat-num').forEach(el=>{
+      const raw = el.textContent.trim();
+      const match = raw.match(/[\d,.]+/);
+      if(!match || raw.length > 10) return;
+      const num = parseFloat(match[0].replace(/,/g,''));
+      if(isNaN(num)||num>9999) return;
+      const prefix = raw.slice(0, raw.search(/[\d]/));
+      const suffix = raw.slice(raw.search(/[\d,.]/) + match[0].length);
+      let start = null;
+      const dur = 900;
+      const step = ts=>{
+        if(!start) start=ts;
+        const p = Math.min((ts-start)/dur,1);
+        const ease = 1-Math.pow(1-p,3);
+        const cur = Math.round(ease*num*10)/10;
+        el.textContent = prefix+(Number.isInteger(num)?Math.round(cur):cur.toFixed(1))+suffix;
+        if(p<1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  });
+},{threshold:0.3});
+
+// Auto top-align slides whose content is taller than the viewport
+requestAnimationFrame(()=>{
+  document.querySelectorAll('.slide').forEach(slide=>{
+    if(slide.scrollHeight > slide.clientHeight + 20){
+      slide.style.justifyContent = 'flex-start';
+    }
+  });
+});
+
+els.forEach(el=>observer.observe(el));
+
+/* ── PIE TOOLTIP ── */
+document.querySelectorAll('.pie-label').forEach(label=>{
+  label.addEventListener('mouseenter',()=>{
+    label.style.zIndex='10';
+    label.querySelector('b').style.transform='scale(1.15)';
+    label.querySelector('b').style.transition='transform .2s';
+  });
+  label.addEventListener('mouseleave',()=>{
+    label.style.zIndex='';
+    label.querySelector('b').style.transform='';
+  });
+});
+
+
+window.addEventListener('keydown', (e)=>{
+  if(e.key==='ArrowDown'||e.key==='PageDown'){ e.preventDefault(); scroller.scrollBy({top:window.innerHeight,behavior:'smooth'}); }
+  if(e.key==='ArrowUp'||e.key==='PageUp'){ e.preventDefault(); scroller.scrollBy({top:-window.innerHeight,behavior:'smooth'}); }
+});
+</script>
+</body>
+</html>
